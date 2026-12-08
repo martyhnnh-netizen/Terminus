@@ -50,8 +50,6 @@ texture_scale = 40.0
 
 [node name="Player" parent="." unique_id=913572899 node_paths=PackedStringArray("shadow_viewport") instance=ExtResource("1_tblgk")]
 shadow_viewport = NodePath("../Shadows")
-HeadHealth = "Injured"
-LeftArmHealth = "Disabled"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=87265659]
 position = Vector2(100, 100)

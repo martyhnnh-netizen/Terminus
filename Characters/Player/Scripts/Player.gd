@@ -4,12 +4,14 @@ extends CharacterBody2D
 @export var max_speed: float = 125.0
 
 @export_category("Appendage Health Variables")
+@export_enum("Healthy", "Injured", "Critical") var HealthState: String = "Healthy"
 @export var appendage_max_health: Dictionary = {"Head": 5, "LeftArm": 6, "RightArm": 6, "LeftLeg": 8, "RightLeg": 8}
 
 #region Controls Blood Emitters and healthstates of appendanges
 @export_enum("Healthy", "Injured", "Disabled") var HeadHealth: String = "Healthy":
 	set(value):
 		HeadHealth = value
+		AppendageHealthStates[0] = HeadHealth
 		if not is_inside_tree(): await ready
 		match HeadHealth:
 			"Healthy":
@@ -26,6 +28,7 @@ extends CharacterBody2D
 @export_enum("Healthy", "Injured", "Disabled") var LeftArmHealth: String = "Healthy":
 	set(value):
 		LeftArmHealth = value
+		AppendageHealthStates[1] = LeftArmHealth
 		if not is_inside_tree(): await ready
 		match LeftArmHealth:
 			"Healthy":
@@ -42,6 +45,7 @@ extends CharacterBody2D
 @export_enum("Healthy", "Injured", "Disabled") var RightArmHealth: String = "Healthy":
 	set(value):
 		RightArmHealth = value
+		AppendageHealthStates[2] = RightArmHealth
 		if not is_inside_tree(): await ready
 		match RightArmHealth:
 			"Healthy":
@@ -58,6 +62,7 @@ extends CharacterBody2D
 @export_enum("Healthy", "Injured", "Disabled") var LeftLegHealth: String = "Healthy":
 	set(value):
 		LeftLegHealth = value
+		AppendageHealthStates[3] = LeftLegHealth
 		if not is_inside_tree(): await ready
 		match LeftLegHealth:
 			"Healthy":
@@ -74,6 +79,7 @@ extends CharacterBody2D
 @export_enum("Healthy", "Injured", "Disabled") var RightLegHealth: String = "Healthy":
 	set(value):
 		RightLegHealth = value
+		AppendageHealthStates[4] = RightLegHealth
 		if not is_inside_tree(): await ready
 		match RightLegHealth:
 			"Healthy":
@@ -99,9 +105,11 @@ extends CharacterBody2D
 
 @onready var camera: Camera2D = %Camera
 @onready var flashlight: ColorRect = %Flashlight
+@onready var anim_player: AnimationPlayer = $AnimPlayer
 
 var speed: float
 var appendage_health: Dictionary
+var AppendageHealthStates: Array[String] = ["", "", "", "", ""]
 
 
 func _ready() -> void:
@@ -109,10 +117,13 @@ func _ready() -> void:
 	await get_tree().process_frame
 	camera.make_current()
 	appendage_health = appendage_max_health
-
+	AppendageHealthStates.fill("Healthy")
 
 
 func _physics_process(_delta: float) -> void:
+	if AppendageHealthStates.count("Injured") >= 2: HealthState = "Injured"
+	elif AppendageHealthStates.count("Disabled") >= 2 or AppendageHealthStates[0] == "Injured": HealthState = "Critical"
+	else: HealthState = "Healthy"
 	if HeadHealth == "Disabled": get_tree().quit()
 
 	speed = max_speed
@@ -132,6 +143,16 @@ func _physics_process(_delta: float) -> void:
 				speed -= max_speed * 0.5
 		if LeftLegHealth == "Disabled" and RightLegHealth == "Disabled": speed = max_speed * 0.075 #So that the player can still move if both are disabled, preventing a softlock
 #endregion
+		if dir.x > 0:
+			if dir.y > 0:
+				if dir.x > dir.y and anim_player.current_animation != HealthState + "MoveRight": anim_player.play(HealthState + "MoveRight"); print(3)
+				if dir.x == dir.y and anim_player.current_animation != HealthState + "MoveRight": anim_player.play(HealthState + "MoveRight"); print(3)
+
+		if dir.x > 0 and anim_player.current_animation != HealthState + "MoveRight": anim_player.play(HealthState + "MoveRight")
+		elif dir.x < 0 and anim_player.current_animation != HealthState + "MoveLeft": anim_player.play(HealthState + "MoveLeft")
+		elif dir.y < 0 and anim_player.current_animation != HealthState + "MoveUp": anim_player.play(HealthState + "MoveUp")
+		elif dir.y > 0 and anim_player.current_animation != HealthState + "MoveDown": anim_player.play(HealthState + "MoveDown")
+	else: if anim_player.current_animation != HealthState + "MoveIdle": anim_player.play(HealthState + "MoveIdle")
 
 	velocity = dir * speed
 
