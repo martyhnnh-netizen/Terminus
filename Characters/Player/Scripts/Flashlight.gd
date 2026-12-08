@@ -38,16 +38,17 @@ func _ready() -> void:
 			mat.set_shader_parameter("use_wall_occlusion", true)
 #region
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ToggleFlashlight"):
 		_toggle_flashlight()
 
 
 func _process(delta: float) -> void:
-	if not player or not mat:
+	if not player or not mat: #We don't want to advance if something isn't ready
 		return
 
-	#region 1. Aim toward mouse cursor
+#region 1. Aim toward mouse cursor
 	var screen_center: Vector2= get_viewport().get_visible_rect().size * 0.5
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	var dir: Vector2= screen_center.direction_to(mouse_pos)
@@ -74,10 +75,15 @@ func _process(delta: float) -> void:
 	mat.set_shader_parameter("battery_level", current_battery / max_battery)
 #endregion
 
+
+#region If the battery isn't dead, allows flashlight to be toggled
 func _toggle_flashlight() -> void:
 	if current_battery > 0.0:
 		is_on = !is_on
+#endregion
 
 
+#region Can be used to increase/decrease battery with items or affects
 func _add_battery(amount: float) -> void:
 	current_battery = clampf(current_battery + amount, 0.0, max_battery)
+#endregion

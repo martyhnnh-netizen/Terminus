@@ -106,8 +106,8 @@ void fragment() {
 	flashlight_mask *= wall_visibility;
 
 	// 5. Drifting Dust Motes (strictly inside unoccluded beam)
-	float dust1 = noise(uv * 28.0 + vec2(TIME * 0.18, -TIME * 0.12));
-	float dust2 = noise(uv * 55.0 + vec2(-TIME * 0.14, TIME * 0.22));
+	float dust1 = noise(uv * 200.0 + vec2(TIME * 0.18, -TIME * 0.12));
+	float dust2 = noise(uv * 250.0 + vec2(-TIME * 0.14, TIME * 0.22));
 	float dust_specks = smoothstep(0.68, 0.92, dust1 * dust2 * 2.2);
 	float dust_boost = dust_specks * dust_intensity * flashlight_mask * wall_visibility;
 
