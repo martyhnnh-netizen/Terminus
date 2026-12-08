@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export var shadow_viewport: SubViewport
 @export var max_speed: float = 125.0
 
 @export_category("Appendage Health Variables")
@@ -96,12 +97,19 @@ extends CharacterBody2D
 @onready var right_leg_blood_emitter: GPUParticles2D = %RightLegBloodEmitter
 #endregion
 
+@onready var camera: Camera2D = %Camera
+@onready var flashlight: ColorRect = %Flashlight
+
 var speed: float
 var appendage_health: Dictionary
 
 
 func _ready() -> void:
+	flashlight.shadow_viewport = shadow_viewport
+	await get_tree().process_frame
+	camera.make_current()
 	appendage_health = appendage_max_health
+
 
 
 func _physics_process(_delta: float) -> void:
