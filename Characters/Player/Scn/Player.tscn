@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpnn13mb324gy"]
 
 [ext_resource type="Script" uid="uid://ds7aoy32d2s62" path="res://Characters/Player/Scripts/Player.gd" id="1_roek6"]
-[ext_resource type="Texture2D" uid="uid://buxg3o0wf4odo" path="res://icon.svg" id="2_btv5o"]
+[ext_resource type="Texture2D" uid="uid://buxg3o0wf4odo" path="res://Characters/Player/assets/spritesheet/icon.svg" id="2_btv5o"]
 [ext_resource type="Shader" uid="uid://cljxwkunkltf0" path="res://Characters/Player/Shaders/Light.gdshader" id="3_7y0al"]
 [ext_resource type="Script" uid="uid://dt5a6vcbwvyp" path="res://Characters/Player/Scripts/Flashlight.gd" id="4_4ydg7"]
 
