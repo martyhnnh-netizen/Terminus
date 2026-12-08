@@ -1,3 +1,64 @@
 [gd_scene format=3 uid="uid://e33ur38x1bjp"]
 
+[ext_resource type="PackedScene" uid="uid://cpnn13mb324gy" path="res://Characters/Player/Scn/Player.tscn" id="1_tblgk"]
+[ext_resource type="Texture2D" uid="uid://buxg3o0wf4odo" path="res://Characters/Player/assets/spritesheet/icon.svg" id="2_s34ys"]
+[ext_resource type="Script" uid="uid://0hysx3jirjqi" path="res://Maps/Scripts/Shadows.gd" id="3_dsatq"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dsatq"]
+polygon = PackedVector2Array(43, 160, 43, 39, 160, 39, 160, 165)
+
+[sub_resource type="Gradient" id="Gradient_dsatq"]
+offsets = PackedFloat32Array(0, 0.8)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dsatq"]
+gradient = SubResource("Gradient_dsatq")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vct1j"]
+size = Vector2(128, 128)
+
 [node name="Lab" type="Node2D" unique_id=963249383]
+
+[node name="Shadows" type="SubViewport" parent="." unique_id=679077788 node_paths=PackedStringArray("Player", "ParentOccluders")]
+own_world_3d = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+script = ExtResource("3_dsatq")
+Player = NodePath("../Player")
+ParentOccluders = NodePath("Occluders")
+
+[node name="WhiteBackground" type="ColorRect" parent="Shadows" unique_id=1847824569]
+anchors_preset = -1
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 15000.0
+offset_bottom = 15000.0
+
+[node name="Occluders" type="LightOccluder2D" parent="Shadows" unique_id=730710927]
+occluder = SubResource("OccluderPolygon2D_dsatq")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Shadows" unique_id=1544987203]
+color = Color(0, 0, 0, 1)
+
+[node name="ShadowLight" type="PointLight2D" parent="Shadows" unique_id=2023990990]
+unique_name_in_owner = true
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_dsatq")
+texture_scale = 40.0
+
+[node name="Player" parent="." unique_id=913572899 node_paths=PackedStringArray("shadow_viewport") instance=ExtResource("1_tblgk")]
+shadow_viewport = NodePath("../Shadows")
+HeadHealth = "Injured"
+LeftArmHealth = "Disabled"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=87265659]
+position = Vector2(100, 100)
+collision_mask = 0
+
+[node name="Icon" type="Sprite2D" parent="StaticBody2D" unique_id=1961232001]
+texture = ExtResource("2_s34ys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=612815630]
+shape = SubResource("RectangleShape2D_vct1j")
