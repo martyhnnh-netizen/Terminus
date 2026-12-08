@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buxg3o0wf4odo"
-path="res://.godot/imported/icon.svg-cdab865cdcddb6cfdb16959ac9d1670a.ctex"
+uid="uid://bou8ehuvbi300"
+path="res://.godot/imported/TVSS.png-98420cabbfba8d58898d0a137204e6f3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Characters/Player/assets/spritesheet/icon.svg"
-dest_files=["res://.godot/imported/icon.svg-cdab865cdcddb6cfdb16959ac9d1670a.ctex"]
+source_file="res://Characters/Player/assets/spritesheet/TVSS.png"
+dest_files=["res://.godot/imported/TVSS.png-98420cabbfba8d58898d0a137204e6f3.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
