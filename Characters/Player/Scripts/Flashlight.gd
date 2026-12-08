@@ -16,7 +16,6 @@ var current_battery: float
 var current_power: float = 1.0
 
 @onready var mat: ShaderMaterial = material
-@onready var light_beam: Area2D = %LightBeam
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -53,7 +52,6 @@ func _process(delta: float) -> void:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	var dir: Vector2= screen_center.direction_to(mouse_pos)
 	mat.set_shader_parameter("flashlight_dir", dir)
-	light_beam.rotation = screen_center.angle_to_point(mouse_pos) + PI/2
 #endregion
 
 
