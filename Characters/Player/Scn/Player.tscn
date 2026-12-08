@@ -1,12 +1,143 @@
 [gd_scene format=3 uid="uid://cpnn13mb324gy"]
 
-[ext_resource type="Script" uid="uid://ds7aoy32d2s62" path="res://Characters/Player/Scn/Player.gd" id="1_roek6"]
+[ext_resource type="Script" uid="uid://ds7aoy32d2s62" path="res://Characters/Player/Scripts/Player.gd" id="1_roek6"]
 [ext_resource type="Texture2D" uid="uid://buxg3o0wf4odo" path="res://icon.svg" id="2_btv5o"]
+[ext_resource type="Shader" uid="uid://bkw3qaxjvn5e" path="res://Characters/Player/Shaders/Flashlight.tres" id="3_7y0al"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vct1j"]
 size = Vector2(48, 48)
 
+[sub_resource type="Gradient" id="Gradient_btv5o"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7y0al"]
+gradient = SubResource("Gradient_btv5o")
+width = 2
+
+[sub_resource type="Gradient" id="Gradient_7y0al"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4ydg7"]
+gradient = SubResource("Gradient_7y0al")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vct1j"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.5
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_4ydg7")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[sub_resource type="Curve" id="Curve_7y0al"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_btv5o"]
+curve = SubResource("Curve_7y0al")
+
+[sub_resource type="Curve" id="Curve_4ydg7"]
+_limits = [0.0, 7.5, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.054054067, 7.5), 0.0, 0.0, 0, 0, Vector2(0.82432437, 7.5), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_7y0al"]
+curve = SubResource("Curve_4ydg7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_btv5o"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_7y0al")
+color = Color(1, 0, 0, 1)
+alpha_curve = SubResource("CurveTexture_btv5o")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g0gnl"]
+gradient = SubResource("Gradient_btv5o")
+width = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3ssi5"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.5
+direction = Vector3(-1, 0, 0)
+spread = 22.5
+initial_velocity_min = 45.0
+initial_velocity_max = 55.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_4ydg7")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_t0kcf"]
+gradient = SubResource("Gradient_btv5o")
+width = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bpog3"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.5
+spread = 22.5
+initial_velocity_min = 45.0
+initial_velocity_max = 55.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_4ydg7")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8v0py"]
+gradient = SubResource("Gradient_btv5o")
+width = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r2ygu"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.5
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 45.0
+initial_velocity_max = 55.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_4ydg7")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nt15j"]
+gradient = SubResource("Gradient_btv5o")
+width = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_n1ywq"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.5
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 45.0
+initial_velocity_max = 55.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_4ydg7")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vct1j"]
+shader = ExtResource("3_7y0al")
+shader_parameter/LightDistance = 0.418000019855
+shader_parameter/ShadowStrength = 0.165
+shader_parameter/ShadowColor = Color(0, 0, 0, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=913572899]
+collision_layer = 2
 script = ExtResource("1_roek6")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=58640924]
@@ -16,3 +147,108 @@ texture = ExtResource("2_btv5o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1012709699]
 shape = SubResource("RectangleShape2D_vct1j")
+
+[node name="HeadBloodEmitter" type="GPUParticles2D" parent="." unique_id=560877182]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+position = Vector2(0, -23)
+emitting = false
+amount = 1
+sub_emitter = NodePath("BloodPool")
+texture = SubResource("GradientTexture1D_7y0al")
+lifetime = 0.5
+collision_base_size = 5.0
+process_material = SubResource("ParticleProcessMaterial_vct1j")
+
+[node name="BloodPool" type="GPUParticles2D" parent="HeadBloodEmitter" unique_id=1510318376]
+z_index = -1
+amount = 60
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_btv5o")
+
+[node name="LeftArmBloodEmitter" type="GPUParticles2D" parent="." unique_id=1163955899]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+position = Vector2(-23, -6)
+emitting = false
+amount = 1
+sub_emitter = NodePath("BloodPool")
+texture = SubResource("GradientTexture1D_g0gnl")
+lifetime = 0.5
+collision_base_size = 5.0
+process_material = SubResource("ParticleProcessMaterial_3ssi5")
+
+[node name="BloodPool" type="GPUParticles2D" parent="LeftArmBloodEmitter" unique_id=1344603933]
+z_index = -1
+amount = 60
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_btv5o")
+
+[node name="RightArmBloodEmitter" type="GPUParticles2D" parent="." unique_id=1608448958]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+position = Vector2(23, -9)
+emitting = false
+amount = 1
+sub_emitter = NodePath("BloodPool")
+texture = SubResource("GradientTexture1D_t0kcf")
+lifetime = 0.5
+collision_base_size = 5.0
+process_material = SubResource("ParticleProcessMaterial_bpog3")
+
+[node name="BloodPool" type="GPUParticles2D" parent="RightArmBloodEmitter" unique_id=1793758190]
+z_index = -1
+amount = 60
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_btv5o")
+
+[node name="LeftLegBloodEmitter" type="GPUParticles2D" parent="." unique_id=1222514200]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+position = Vector2(-16, 20)
+emitting = false
+amount = 1
+sub_emitter = NodePath("BloodPool")
+texture = SubResource("GradientTexture1D_8v0py")
+lifetime = 0.25
+collision_base_size = 5.0
+process_material = SubResource("ParticleProcessMaterial_r2ygu")
+
+[node name="BloodPool" type="GPUParticles2D" parent="LeftLegBloodEmitter" unique_id=663099301]
+z_index = -1
+amount = 60
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_btv5o")
+
+[node name="RightLegBloodEmitter" type="GPUParticles2D" parent="." unique_id=945789309]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+position = Vector2(20, 19)
+emitting = false
+amount = 1
+sub_emitter = NodePath("BloodPool")
+texture = SubResource("GradientTexture1D_nt15j")
+lifetime = 0.25
+collision_base_size = 5.0
+process_material = SubResource("ParticleProcessMaterial_n1ywq")
+
+[node name="BloodPool" type="GPUParticles2D" parent="RightLegBloodEmitter" unique_id=912726441]
+z_index = -1
+amount = 60
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_btv5o")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=930824107]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=1774342952]
+
+[node name="Flashlight" type="ColorRect" parent="Camera2D/CanvasLayer" unique_id=1986281839]
+material = SubResource("ShaderMaterial_vct1j")
+custom_minimum_size = Vector2(1280, 720)
+offset_right = 1280.0
+offset_bottom = 720.0

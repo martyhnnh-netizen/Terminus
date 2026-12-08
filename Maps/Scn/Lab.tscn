@@ -1,8 +1,32 @@
 [gd_scene format=3 uid="uid://e33ur38x1bjp"]
 
 [ext_resource type="PackedScene" uid="uid://cpnn13mb324gy" path="res://Characters/Player/Scn/Player.tscn" id="1_tblgk"]
+[ext_resource type="Texture2D" uid="uid://buxg3o0wf4odo" path="res://icon.svg" id="2_s34ys"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vct1j"]
+size = Vector2(128, 128)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_vct1j"]
+polygon = PackedVector2Array(61, -61, 61, 63, -64, 61, -61, -61)
 
 [node name="Lab" type="Node2D" unique_id=963249383]
 
 [node name="Player" parent="." unique_id=913572899 instance=ExtResource("1_tblgk")]
 position = Vector2(496, 285)
+HeadHealth = "Injured"
+LeftArmHealth = "Disabled"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=87265659]
+collision_mask = 0
+
+[node name="Icon" type="Sprite2D" parent="StaticBody2D" unique_id=1961232001]
+position = Vector2(514, 434)
+texture = ExtResource("2_s34ys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=612815630]
+position = Vector2(514, 434)
+shape = SubResource("RectangleShape2D_vct1j")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="StaticBody2D" unique_id=1420423988]
+position = Vector2(514, 434)
+occluder = SubResource("OccluderPolygon2D_vct1j")
