@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://nogqnsc72arv"]
+
+[ext_resource type="Script" uid="uid://dt8wr74ro0w04" path="res://Characters/Enemies/Lurker/Scripts/Lurker.gd" id="1_erl5g"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_finky"]
+load_path = "res://.godot/imported/icon.svg-cdab865cdcddb6cfdb16959ac9d1670a.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_finky"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hp2r"]
+size = Vector2(32, 32)
+
+[node name="Lurker" type="CharacterBody2D" unique_id=739070115]
+collision_mask = 3
+script = ExtResource("1_erl5g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=653917777]
+light_mask = 0
+scale = Vector2(0.25, 0.25)
+texture = SubResource("CompressedTexture2D_finky")
+
+[node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=149536272]
+unique_name_in_owner = true
+path_desired_distance = 40.0
+target_desired_distance = 60.0
+path_return_max_length = 250.0
+path_return_max_radius = 250.0
+debug_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690211455]
+shape = SubResource("CircleShape2D_finky")
+
+[node name="PathCalculateCooldown" type="Timer" parent="." unique_id=1457270284]
+wait_time = 0.1
+autostart = true
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=736330021 groups=["NavMesh"]]
+radius = 16.25
+affect_navigation_mesh = true
+
+[node name="JamDetector" type="Area2D" parent="." unique_id=231787856]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JamDetector" unique_id=101566155]
+shape = SubResource("RectangleShape2D_1hp2r")
+
+[connection signal="timeout" from="PathCalculateCooldown" to="." method="_on_path_calculate_cooldown_timeout"]
+[connection signal="area_entered" from="JamDetector" to="." method="_on_jam_detector_area_entered"]
+[connection signal="area_exited" from="JamDetector" to="." method="_on_jam_detector_area_exited"]
+[connection signal="body_entered" from="JamDetector" to="." method="_on_jam_detector_body_entered"]
+[connection signal="body_exited" from="JamDetector" to="." method="_on_jam_detector_body_exited"]

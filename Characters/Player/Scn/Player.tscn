@@ -1,12 +1,318 @@
 [gd_scene format=3 uid="uid://cpnn13mb324gy"]
 
 [ext_resource type="Script" uid="uid://ds7aoy32d2s62" path="res://Characters/Player/Scripts/Player.gd" id="1_roek6"]
-[ext_resource type="Texture2D" uid="uid://buxg3o0wf4odo" path="res://Characters/Player/assets/spritesheet/icon.svg" id="2_btv5o"]
+[ext_resource type="Texture2D" uid="uid://bou8ehuvbi300" path="res://Characters/Player/assets/spritesheet/TVSS.png" id="2_4ydg7"]
 [ext_resource type="Shader" uid="uid://cljxwkunkltf0" path="res://Characters/Player/Shaders/Light.gdshader" id="3_7y0al"]
 [ext_resource type="Script" uid="uid://dt5a6vcbwvyp" path="res://Characters/Player/Scripts/Flashlight.gd" id="4_4ydg7"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vct1j"]
-size = Vector2(48, 48)
+[sub_resource type="Animation" id="Animation_8v0py"]
+resource_name = "CriticalMoveDown"
+length = 1.1333350591080265
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.31666666, 0.6333333, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [44, 45, 46, 47]
+}
+
+[sub_resource type="Animation" id="Animation_r2ygu"]
+resource_name = "CriticalMoveIdle"
+length = 1.1333350591080265
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [52, 53]
+}
+
+[sub_resource type="Animation" id="Animation_4ydg7"]
+resource_name = "CriticalMoveLeft"
+length = 1.1333350591080265
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 0.6333333, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [20, 22, 23, 21]
+}
+
+[sub_resource type="Animation" id="Animation_g0gnl"]
+resource_name = "CriticalMoveRight"
+length = 1.1333350591080265
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.6, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_y1fy0"]
+resource_name = "CriticalMoveUp"
+length = 1.1333350591080265
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5833333, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27]
+}
+
+[sub_resource type="Animation" id="Animation_nt15j"]
+resource_name = "HealthyMoveDown"
+length = 0.5333350278155878
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.43333337),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [36, 37, 38, 39]
+}
+
+[sub_resource type="Animation" id="Animation_n1ywq"]
+resource_name = "HealthyMoveIdle"
+length = 0.5333350278155878
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [48, 49]
+}
+
+[sub_resource type="Animation" id="Animation_3ssi5"]
+resource_name = "HealthyMoveLeft"
+length = 0.5333350278155878
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.28333333, 0.43333337),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_hcn8j"]
+resource_name = "HealthyMoveRight"
+length = 0.5333350278155878
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_elcth"]
+resource_name = "HealthyMoveUp"
+length = 0.5333350278155878
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.28333333, 0.43333337),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27]
+}
+
+[sub_resource type="Animation" id="Animation_lmf4g"]
+resource_name = "InjuredMoveDown"
+length = 0.8333350434618071
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.21666667, 0.43333334, 0.6333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [40, 41, 42, 43]
+}
+
+[sub_resource type="Animation" id="Animation_3mjva"]
+resource_name = "InjuredMoveIdle"
+length = 0.9000017136054114
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.41666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [50, 51]
+}
+
+[sub_resource type="Animation" id="Animation_t0kcf"]
+resource_name = "InjuredMoveLeft"
+length = 0.8333350434618071
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18333334, 0.41666666, 0.6333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19]
+}
+
+[sub_resource type="Animation" id="Animation_bpog3"]
+resource_name = "InjuredMoveRight"
+length = 0.8333350434618071
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18333334, 0.38333333, 0.6333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_x6kgq"]
+resource_name = "InjuredMoveUp"
+length = 0.8333350434618071
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.43333334, 0.6333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27]
+}
+
+[sub_resource type="Animation" id="Animation_onm6i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8v0py"]
+_data = {
+&"CriticalMoveDown": SubResource("Animation_8v0py"),
+&"CriticalMoveIdle": SubResource("Animation_r2ygu"),
+&"CriticalMoveLeft": SubResource("Animation_4ydg7"),
+&"CriticalMoveRight": SubResource("Animation_g0gnl"),
+&"CriticalMoveUp": SubResource("Animation_y1fy0"),
+&"HealthyMoveDown": SubResource("Animation_nt15j"),
+&"HealthyMoveIdle": SubResource("Animation_n1ywq"),
+&"HealthyMoveLeft": SubResource("Animation_3ssi5"),
+&"HealthyMoveRight": SubResource("Animation_hcn8j"),
+&"HealthyMoveUp": SubResource("Animation_elcth"),
+&"InjuredMoveDown": SubResource("Animation_lmf4g"),
+&"InjuredMoveIdle": SubResource("Animation_3mjva"),
+&"InjuredMoveLeft": SubResource("Animation_t0kcf"),
+&"InjuredMoveRight": SubResource("Animation_bpog3"),
+&"InjuredMoveUp": SubResource("Animation_x6kgq"),
+&"RESET": SubResource("Animation_onm6i")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ydg7"]
+radius = 8.0
+height = 46.0
 
 [sub_resource type="Gradient" id="Gradient_btv5o"]
 colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
@@ -25,8 +331,9 @@ gradient = SubResource("Gradient_7y0al")
 particle_flag_disable_z = true
 inherit_velocity_ratio = 0.5
 direction = Vector3(0, -1, 0)
-initial_velocity_min = 40.0
-initial_velocity_max = 50.0
+spread = 5.0
+initial_velocity_min = 45.0
+initial_velocity_max = 55.0
 gravity = Vector3(0, 98, 0)
 color_ramp = SubResource("GradientTexture1D_4ydg7")
 collision_mode = 1
@@ -42,6 +349,13 @@ point_count = 3
 [sub_resource type="CurveTexture" id="CurveTexture_btv5o"]
 curve = SubResource("Curve_7y0al")
 
+[sub_resource type="Gradient" id="Gradient_4ydg7"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3ssi5"]
+gradient = SubResource("Gradient_4ydg7")
+
 [sub_resource type="Curve" id="Curve_4ydg7"]
 _limits = [0.0, 7.5, 0.0, 1.0]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.054054067, 7.5), 0.0, 0.0, 0, 0, Vector2(0.82432437, 7.5), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -56,6 +370,7 @@ direction = Vector3(0, 0, 0)
 gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("CurveTexture_7y0al")
 color = Color(1, 0, 0, 1)
+color_ramp = SubResource("GradientTexture1D_3ssi5")
 alpha_curve = SubResource("CurveTexture_btv5o")
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_g0gnl"]
@@ -67,8 +382,8 @@ particle_flag_disable_z = true
 inherit_velocity_ratio = 0.5
 direction = Vector3(-1, 0, 0)
 spread = 22.5
-initial_velocity_min = 45.0
-initial_velocity_max = 55.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
 gravity = Vector3(0, 98, 0)
 color_ramp = SubResource("GradientTexture1D_4ydg7")
 collision_mode = 1
@@ -85,8 +400,8 @@ width = 2
 particle_flag_disable_z = true
 inherit_velocity_ratio = 0.5
 spread = 22.5
-initial_velocity_min = 45.0
-initial_velocity_max = 55.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
 gravity = Vector3(0, 98, 0)
 color_ramp = SubResource("GradientTexture1D_4ydg7")
 collision_mode = 1
@@ -131,22 +446,18 @@ collision_bounce = 0.0
 sub_emitter_mode = 2
 sub_emitter_amount_at_end = 1
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1hp2r"]
-radius = 15.0
-height = 150.0
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sklbn"]
 resource_local_to_scene = true
 shader = ExtResource("3_7y0al")
-shader_parameter/darkness_color = Color(0.019607844, 0.019607844, 0.050980393, 0.98039216)
+shader_parameter/darkness_color = Color(0.019607844, 0.019607844, 0.050980393, 0.99215686)
 shader_parameter/beam_tint = Color(1, 0.94, 0.82, 0.14)
-shader_parameter/use_wall_occlusion = false
+shader_parameter/use_wall_occlusion = true
 shader_parameter/light_pos = Vector2(0.5, 0.5)
 shader_parameter/ambient_radius = 0.08
 shader_parameter/ambient_softness = 0.06
 shader_parameter/flashlight_power = 1.0
 shader_parameter/battery_level = 1.0
-shader_parameter/flashlight_dir = Vector2(1, 0)
+shader_parameter/flashlight_dir = Vector2(-1, -1)
 shader_parameter/flashlight_length = 0.45
 shader_parameter/flashlight_softness = 0.16
 shader_parameter/cone_angle = 0.52
@@ -154,84 +465,88 @@ shader_parameter/cone_edge_softness = 0.18
 shader_parameter/cone_origin_offset = 0.05
 shader_parameter/hotspot_strength = 0.35
 shader_parameter/hotspot_width_ratio = 0.45
-shader_parameter/flicker_speed = 0.750000035625
-shader_parameter/flicker_intensity = 0.0130000006175
-shader_parameter/dust_intensity = 0.40000000596046
+shader_parameter/flicker_speed = 1.0000000475
+shader_parameter/flicker_intensity = 0.015
+shader_parameter/dust_intensity = 0.0410000019475
 
-[node name="Player" type="CharacterBody2D" unique_id=913572899]
-collision_layer = 2
+[node name="Player" type="CharacterBody2D" unique_id=913572899 groups=["Player"]]
+collision_layer = 4
 script = ExtResource("1_roek6")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=58640924]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=58640924]
 position = Vector2(-1.9073486e-06, -1.9073486e-06)
-scale = Vector2(0.37499997, 0.37499997)
-texture = ExtResource("2_btv5o")
+texture = ExtResource("2_4ydg7")
+hframes = 12
+vframes = 5
+
+[node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=574378343]
+libraries/ = SubResource("AnimationLibrary_8v0py")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1012709699]
-shape = SubResource("RectangleShape2D_vct1j")
+shape = SubResource("CapsuleShape2D_4ydg7")
 
 [node name="HeadBloodEmitter" type="GPUParticles2D" parent="." unique_id=560877182]
 unique_name_in_owner = true
 visible = false
 z_index = -1
-position = Vector2(0, -23)
+position = Vector2(0, -18)
 emitting = false
 amount = 1
 sub_emitter = NodePath("BloodPool")
 texture = SubResource("GradientTexture1D_7y0al")
-lifetime = 0.5
+lifetime = 1.5
 collision_base_size = 5.0
 process_material = SubResource("ParticleProcessMaterial_vct1j")
 
 [node name="BloodPool" type="GPUParticles2D" parent="HeadBloodEmitter" unique_id=1510318376]
 z_index = -1
-amount = 60
-lifetime = 10.0
+amount = 500
+lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
 [node name="LeftArmBloodEmitter" type="GPUParticles2D" parent="." unique_id=1163955899]
 unique_name_in_owner = true
 visible = false
 z_index = -1
-position = Vector2(-23, -6)
+position = Vector2(-7, 1)
 emitting = false
 amount = 1
 sub_emitter = NodePath("BloodPool")
 texture = SubResource("GradientTexture1D_g0gnl")
-lifetime = 0.5
+lifetime = 0.7
 collision_base_size = 5.0
 process_material = SubResource("ParticleProcessMaterial_3ssi5")
 
 [node name="BloodPool" type="GPUParticles2D" parent="LeftArmBloodEmitter" unique_id=1344603933]
 z_index = -1
-amount = 60
-lifetime = 10.0
+amount = 500
+lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
 [node name="RightArmBloodEmitter" type="GPUParticles2D" parent="." unique_id=1608448958]
 unique_name_in_owner = true
 visible = false
 z_index = -1
-position = Vector2(23, -9)
+position = Vector2(6, 1)
 emitting = false
 amount = 1
 sub_emitter = NodePath("BloodPool")
 texture = SubResource("GradientTexture1D_t0kcf")
-lifetime = 0.5
+lifetime = 0.7
 collision_base_size = 5.0
 process_material = SubResource("ParticleProcessMaterial_bpog3")
 
 [node name="BloodPool" type="GPUParticles2D" parent="RightArmBloodEmitter" unique_id=1793758190]
 z_index = -1
-amount = 60
-lifetime = 10.0
+amount = 500
+lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
 [node name="LeftLegBloodEmitter" type="GPUParticles2D" parent="." unique_id=1222514200]
 unique_name_in_owner = true
 visible = false
 z_index = -1
-position = Vector2(-16, 20)
+position = Vector2(-3, 17)
 emitting = false
 amount = 1
 sub_emitter = NodePath("BloodPool")
@@ -242,15 +557,15 @@ process_material = SubResource("ParticleProcessMaterial_r2ygu")
 
 [node name="BloodPool" type="GPUParticles2D" parent="LeftLegBloodEmitter" unique_id=663099301]
 z_index = -1
-amount = 60
-lifetime = 10.0
+amount = 500
+lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
 [node name="RightLegBloodEmitter" type="GPUParticles2D" parent="." unique_id=945789309]
 unique_name_in_owner = true
 visible = false
 z_index = -1
-position = Vector2(20, 19)
+position = Vector2(3, 17)
 emitting = false
 amount = 1
 sub_emitter = NodePath("BloodPool")
@@ -261,24 +576,26 @@ process_material = SubResource("ParticleProcessMaterial_n1ywq")
 
 [node name="BloodPool" type="GPUParticles2D" parent="RightLegBloodEmitter" unique_id=912726441]
 z_index = -1
-amount = 60
-lifetime = 10.0
+amount = 500
+lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=930824107]
 unique_name_in_owner = true
 
-[node name="LightBeam" type="Area2D" parent="Camera" unique_id=71568020]
+[node name="LightBeam" type="Area2D" parent="Camera" unique_id=783543423]
 unique_name_in_owner = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/LightBeam" unique_id=731509196]
-position = Vector2(0, -100)
-shape = SubResource("CapsuleShape2D_1hp2r")
+[node name="LightBeamCollision" type="CollisionPolygon2D" parent="Camera/LightBeam" unique_id=193258945]
+unique_name_in_owner = true
+position = Vector2(0, -86)
+polygon = PackedVector2Array(0, 63, -80, -8, -76, -21, -67, -36, -55, -44, -38, -53, -23, -56, -1, -59, 18, -58, 43, -52, 58, -41, 67, -33, 76, -19)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera" unique_id=1774342952]
 
 [node name="Flashlight" type="ColorRect" parent="Camera/CanvasLayer" unique_id=1986281839 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+visible = false
 material = SubResource("ShaderMaterial_sklbn")
 custom_minimum_size = Vector2(1280, 720)
 anchors_preset = 15
