@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://cpnn13mb324gy" path="res://Characters/Player/Scn/Player.tscn" id="1_tblgk"]
 [ext_resource type="Texture2D" uid="uid://ckrf3x25ksaxb" path="res://Characters/Player/assets/spritesheet/icon.svg" id="2_s34ys"]
+[ext_resource type="Script" uid="uid://df4oovd0xjli7" path="res://Maps/Scripts/NavigationRegion.gd" id="2_ynlqr"]
 [ext_resource type="Script" uid="uid://0hysx3jirjqi" path="res://Maps/Scripts/Shadows.gd" id="3_dsatq"]
+[ext_resource type="PackedScene" uid="uid://nogqnsc72arv" path="res://Characters/Enemies/Lurker/Scn/Lurker.tscn" id="4_xhg4q"]
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dsatq"]
-polygon = PackedVector2Array(43, 160, 43, 39, 160, 39, 160, 165)
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4ydg7"]
+polygon = PackedVector2Array(36, 36, 164, 36, 165, 166, 36, 165)
 
 [sub_resource type="Gradient" id="Gradient_dsatq"]
 offsets = PackedFloat32Array(0, 0.8)
@@ -15,6 +17,16 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_dsatq")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1hp2r"]
+vertices = PackedVector2Array(301, -6.5625, 288.22656, -3.1484375, -150.4375, -13, -153.85156, -25.773438, 280, 265.4375, 267.22656, 268.85156, -102.4375, 248, -105.85156, 235.22656, 278.85156, 6.2265625, 257.85156, 278.22656, 786.6094, -125.17969, 675.8125, 443.95313, 326.5625, 19, 323.14844, 6.2265625, 323.14844, 31.773438, 292.77344, 268.85156, 158, 199, 313.77344, 41.148438, 301, 44.5625, 156, 61, 288.22656, 41.148438, 278.85156, 31.773438, 275.4375, 19, 19, 62, -153.85156, -0.2265625, 254.4375, 291, -105.85156, 260.77344, 302.14844, 303.77344, 305.5625, 291, 56.5625, -52, 53.148438, -64.77344, 18, 200, -163.22656, 9.1484375, 257.85156, 303.77344, -115.22656, 270.14844, 53.148438, -39.226563, 292.77344, 313.14844, -176, 12.5625, 313.77344, -3.1484375, 302.14844, 278.22656, 43.773438, -74.14844, -163.22656, -35.148438, 31, -26.4375, -115.22656, 225.85156, 267.22656, 313.14844, -268.28125, 441.03906, -128, 273.5625, 43.773438, -29.851563, 280, 316.5625, -140.77344, 270.14844, -150.14844, 260.77344, -316.59375, -135.82813, -153.5625, 248, -150.14844, 235.22656, -140.77344, 225.85156, -128, 222.4375, -198.14844, -0.2265625, -188.77344, 9.1484375, -201.5625, -13, -198.14844, -25.773438, -188.77344, -35.148438, -176, -38.5625, 18.226563, -29.851563, 8.8515625, -39.226563, 5.4375, -52, 8.8515625, -64.77344, 18.226563, -74.14844, 31, -77.5625)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(2, 1, 8), PackedInt32Array(6, 5, 9), PackedInt32Array(10, 11, 12, 13), PackedInt32Array(14, 12, 11), PackedInt32Array(14, 11, 15, 16, 17), PackedInt32Array(18, 17, 16), PackedInt32Array(18, 16, 19, 20), PackedInt32Array(21, 20, 19), PackedInt32Array(2, 8, 22, 19, 23, 24), PackedInt32Array(6, 9, 25, 26), PackedInt32Array(27, 28, 11), PackedInt32Array(22, 21, 19), PackedInt32Array(10, 29, 30), PackedInt32Array(24, 23, 31, 32), PackedInt32Array(26, 25, 33, 34), PackedInt32Array(35, 29, 10), PackedInt32Array(36, 27, 11), PackedInt32Array(37, 32, 31), PackedInt32Array(10, 13, 38), PackedInt32Array(11, 28, 39), PackedInt32Array(10, 30, 40), PackedInt32Array(0, 3, 41, 42), PackedInt32Array(16, 4, 7, 43, 31), PackedInt32Array(34, 33, 44, 45, 46), PackedInt32Array(47, 35, 10, 0), PackedInt32Array(48, 36, 11), PackedInt32Array(48, 11, 45, 44), PackedInt32Array(49, 46, 45), PackedInt32Array(50, 49, 45), PackedInt32Array(50, 45, 51, 52), PackedInt32Array(53, 52, 51), PackedInt32Array(54, 53, 51), PackedInt32Array(55, 54, 51), PackedInt32Array(43, 55, 51, 56), PackedInt32Array(10, 38, 0), PackedInt32Array(57, 37, 31, 43), PackedInt32Array(11, 39, 15), PackedInt32Array(16, 15, 4), PackedInt32Array(56, 57, 43), PackedInt32Array(58, 56, 51), PackedInt32Array(59, 58, 51), PackedInt32Array(60, 59, 51), PackedInt32Array(61, 60, 51), PackedInt32Array(42, 47, 0), PackedInt32Array(62, 42, 41), PackedInt32Array(63, 62, 41), PackedInt32Array(64, 63, 41), PackedInt32Array(65, 64, 41), PackedInt32Array(66, 65, 41, 61, 51), PackedInt32Array(67, 66, 51), PackedInt32Array(67, 51, 10), PackedInt32Array(67, 10, 40)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-334, -152, -283, 457, 689, 460, 806, -141)])
+source_geometry_mode = 2
+source_geometry_group_name = &"NavMesh"
+cell_size = 24.0
+border_size = 7.0
+agent_radius = 16.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vct1j"]
 size = Vector2(128, 128)
@@ -29,15 +41,15 @@ script = ExtResource("3_dsatq")
 Player = NodePath("../Player")
 ParentOccluders = NodePath("Occluders")
 
+[node name="Occluders" type="LightOccluder2D" parent="Shadows" unique_id=730710927]
+occluder = SubResource("OccluderPolygon2D_4ydg7")
+
 [node name="WhiteBackground" type="ColorRect" parent="Shadows" unique_id=1847824569]
 anchors_preset = -1
 offset_left = -1000.0
 offset_top = -1000.0
 offset_right = 15000.0
 offset_bottom = 15000.0
-
-[node name="Occluders" type="LightOccluder2D" parent="Shadows" unique_id=730710927]
-occluder = SubResource("OccluderPolygon2D_dsatq")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Shadows" unique_id=1544987203]
 color = Color(0, 0, 0, 1)
@@ -48,15 +60,46 @@ shadow_enabled = true
 texture = SubResource("GradientTexture2D_dsatq")
 texture_scale = 40.0
 
-[node name="Player" parent="." unique_id=913572899 node_paths=PackedStringArray("shadow_viewport") instance=ExtResource("1_tblgk")]
-shadow_viewport = NodePath("../Shadows")
+[node name="NavigationRegion" type="NavigationRegion2D" parent="." unique_id=1888784130]
+navigation_polygon = SubResource("NavigationPolygon_1hp2r")
+script = ExtResource("2_ynlqr")
+
+[node name="Timer" type="Timer" parent="NavigationRegion" unique_id=1336890201]
+wait_time = 0.1
+autostart = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=87265659]
-position = Vector2(100, 100)
+position = Vector2(88, 130)
 collision_mask = 0
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="StaticBody2D" unique_id=1039713956 groups=["NavMesh"]]
+vertices = PackedVector2Array(-69, -68, 68, -69, 70, 69, -70, 70)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
 
 [node name="Icon" type="Sprite2D" parent="StaticBody2D" unique_id=1961232001]
 texture = ExtResource("2_s34ys")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=612815630]
 shape = SubResource("RectangleShape2D_vct1j")
+
+[node name="Lurker" parent="." unique_id=149536272 instance=ExtResource("4_xhg4q")]
+position = Vector2(-176, -13)
+
+[node name="Lurker2" parent="." unique_id=739070115 instance=ExtResource("4_xhg4q")]
+position = Vector2(31, -52)
+
+[node name="Lurker3" parent="." unique_id=1097707573 instance=ExtResource("4_xhg4q")]
+position = Vector2(301, 19)
+
+[node name="Lurker4" parent="." unique_id=655924550 instance=ExtResource("4_xhg4q")]
+position = Vector2(280, 291)
+
+[node name="Lurker5" parent="." unique_id=1024421858 instance=ExtResource("4_xhg4q")]
+position = Vector2(-128, 248)
+
+[node name="Player" parent="." unique_id=913572899 node_paths=PackedStringArray("shadow_viewport") instance=ExtResource("1_tblgk")]
+position = Vector2(0, 317)
+shadow_viewport = NodePath("../Shadows")
+
+[connection signal="timeout" from="NavigationRegion/Timer" to="NavigationRegion" method="_on_timer_timeout"]

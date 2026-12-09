@@ -26,6 +26,11 @@ window/size/viewport_height=360
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+Player=""
+NavMesh=""
+
 [input]
 
 left={
@@ -67,6 +72,10 @@ ToggleFlashlight={
 
 2d_physics/layer_1="World"
 2d_physics/layer_2="Player"
+
+[navigation]
+
+2d/merge_rasterizer_cell_scale=0.5
 
 [physics]
 

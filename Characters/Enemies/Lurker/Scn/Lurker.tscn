@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://nogqnsc72arv"]
+
+[ext_resource type="Script" uid="uid://dt8wr74ro0w04" path="res://Characters/Enemies/Lurker/Scripts/Lurker.gd" id="1_erl5g"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_finky"]
+load_path = "res://.godot/imported/icon.svg-cdab865cdcddb6cfdb16959ac9d1670a.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lm3eb"]
+size = Vector2(32, 32)
+
+[node name="Lurker" type="CharacterBody2D" unique_id=739070115]
+script = ExtResource("1_erl5g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=653917777]
+light_mask = 0
+scale = Vector2(0.26, 0.26)
+texture = SubResource("CompressedTexture2D_finky")
+
+[node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=149536272]
+unique_name_in_owner = true
+target_desired_distance = 60.0
+simplify_path = true
+simplify_epsilon = 10.0
+path_return_max_length = 250.0
+path_return_max_radius = 250.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690211455]
+shape = SubResource("RectangleShape2D_lm3eb")
+
+[node name="PathCalculateCooldown" type="Timer" parent="." unique_id=1457270284]
+wait_time = 0.1
+autostart = true
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=736330021 groups=["NavMesh"]]
+radius = 9.0
+affect_navigation_mesh = true
+
+[connection signal="timeout" from="PathCalculateCooldown" to="." method="_on_path_calculate_cooldown_timeout"]

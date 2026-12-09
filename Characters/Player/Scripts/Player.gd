@@ -108,6 +108,7 @@ extends CharacterBody2D
 @onready var anim_player: AnimationPlayer = $AnimPlayer
 
 var speed: float
+var Directions: Array[String] = ["Left", "Up"]
 var appendage_health: Dictionary
 var AppendageHealthStates: Array[String] = ["", "", "", "", ""]
 
@@ -120,7 +121,46 @@ func _ready() -> void:
 	AppendageHealthStates.fill("Healthy")
 
 
+#region Makes sure correct anim is playing
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("right"): 
+		if not Directions.has("Right"): 
+			Directions.remove_at(0)
+			Directions.append("Right")
+	if event.is_action_pressed("left"):
+		if not Directions.has("Left"):
+			Directions.remove_at(0)
+			Directions.append("Left")
+	if event.is_action_pressed("up"):
+		if not Directions.has("Up"):
+			Directions.remove_at(0)
+			Directions.append("Up")
+	if event.is_action_pressed("down"):
+		if not Directions.has("Down"):
+			Directions.remove_at(0)
+			Directions.append("Down")
+
+	if event.is_action_released("left"):
+		Directions.erase("Left")
+		Directions.append(Directions[0])
+		anim_player.play(HealthState + "Move" + Directions[0])
+	if event.is_action_released("up"):
+		Directions.erase("Up")
+		Directions.append(Directions[0])
+		anim_player.play(HealthState + "Move" + Directions[0])
+	if event.is_action_released("down"):
+		Directions.erase("Down")
+		Directions.append(Directions[0])
+		anim_player.play(HealthState + "Move" + Directions[0])
+	if event.is_action_released("right"):
+		Directions.erase("Right")
+		Directions.append(Directions[0])
+		anim_player.play(HealthState + "Move" + Directions[0])
+#endregion
+
+
 func _physics_process(_delta: float) -> void:
+	Directions.resize(2)
 	if AppendageHealthStates.count("Injured") >= 2: HealthState = "Injured"
 	elif AppendageHealthStates.count("Disabled") >= 2 or AppendageHealthStates[0] == "Injured": HealthState = "Critical"
 	else: HealthState = "Healthy"
@@ -143,15 +183,10 @@ func _physics_process(_delta: float) -> void:
 				speed -= max_speed * 0.5
 		if LeftLegHealth == "Disabled" and RightLegHealth == "Disabled": speed = max_speed * 0.075 #So that the player can still move if both are disabled, preventing a softlock
 #endregion
-		if dir.x > 0:
-			if dir.y > 0:
-				if dir.x > dir.y and anim_player.current_animation != HealthState + "MoveRight": anim_player.play(HealthState + "MoveRight"); print(3)
-				if dir.x == dir.y and anim_player.current_animation != HealthState + "MoveRight": anim_player.play(HealthState + "MoveRight"); print(3)
-
-		if dir.x > 0 and anim_player.current_animation != HealthState + "MoveRight": anim_player.play(HealthState + "MoveRight")
-		elif dir.x < 0 and anim_player.current_animation != HealthState + "MoveLeft": anim_player.play(HealthState + "MoveLeft")
-		elif dir.y < 0 and anim_player.current_animation != HealthState + "MoveUp": anim_player.play(HealthState + "MoveUp")
-		elif dir.y > 0 and anim_player.current_animation != HealthState + "MoveDown": anim_player.play(HealthState + "MoveDown")
+		if Input.is_action_just_pressed("right"): anim_player.play(HealthState + "MoveRight")
+		if Input.is_action_just_pressed("left"): anim_player.play(HealthState + "MoveLeft")
+		if Input.is_action_just_pressed("up"): anim_player.play(HealthState + "MoveUp")
+		if Input.is_action_just_pressed("down"): anim_player.play(HealthState + "MoveDown")
 	else: if anim_player.current_animation != HealthState + "MoveIdle": anim_player.play(HealthState + "MoveIdle")
 
 	velocity = dir * speed
