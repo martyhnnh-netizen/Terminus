@@ -42,13 +42,19 @@ size = Vector2(128, 128)
 
 [node name="Lab" type="Node2D" unique_id=963249383]
 
+[node name="Player" parent="." unique_id=913572899 node_paths=PackedStringArray("shadow_viewport") instance=ExtResource("1_tblgk")]
+position = Vector2(0, 317)
+shadow_viewport = NodePath("../Shadows")
+
 [node name="SafeZone" type="StaticBody2D" parent="." unique_id=476419339 groups=["NavMesh", "SafeZone"]]
 position = Vector2(160, 431)
 collision_layer = 2
 collision_mask = 0
 
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SafeZone" unique_id=669093994]
+
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="SafeZone" unique_id=787268425]
-position = Vector2(-466, -224)
+position = Vector2(-464, -277)
 shape = SubResource("WorldBoundaryShape2D_ynlqr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZone" unique_id=2285211]
@@ -125,9 +131,5 @@ position = Vector2(280, 291)
 
 [node name="Lurker5" parent="." unique_id=1024421858 instance=ExtResource("4_xhg4q")]
 position = Vector2(-128, 248)
-
-[node name="Player" parent="." unique_id=913572899 node_paths=PackedStringArray("shadow_viewport") instance=ExtResource("1_tblgk")]
-position = Vector2(0, 317)
-shadow_viewport = NodePath("../Shadows")
 
 [connection signal="timeout" from="NavigationRegion/Timer" to="NavigationRegion" method="_on_timer_timeout"]

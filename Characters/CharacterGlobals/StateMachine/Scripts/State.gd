@@ -1,16 +1,16 @@
 extends Node
 class_name State
 
-var state_machine: Node = null
+var state_machine: StateMachine = null
 
-func enter(previous_state: State) -> void:
+func _enter(previous_state: State) -> void:
 	pass
 
-func exit(next_state: State) -> void:
+func _exit(next_state: State) -> void:
 	pass
 
-func physics_update(delta:float) -> void:
+func _physics_update(delta:float) -> void:
 	pass
 
-func handle_input(event:InputEvent) -> void:
+func _handle_input(event:InputEvent) -> void:
 	pass
