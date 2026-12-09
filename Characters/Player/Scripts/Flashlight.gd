@@ -11,12 +11,16 @@ extends ColorRect
 @export var switch_speed: float = 12.0       # How fast the beam turns on/off
 
 
-var is_on: bool = true
+var is_on: bool = true:
+	set(value):
+		is_on = value
+		light_beam_collision.set_deferred("disabled", !is_on)
 var current_battery: float
 var current_power: float = 1.0
 
 @onready var mat: ShaderMaterial = material
 @onready var light_beam: Area2D = %LightBeam
+@onready var light_beam_collision: CollisionPolygon2D = %LightBeamCollision
 
 func _ready() -> void:
 	await get_tree().process_frame

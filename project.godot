@@ -30,6 +30,7 @@ window/stretch/aspect="expand"
 
 Player=""
 NavMesh=""
+SafeZone=""
 
 [input]
 
@@ -71,7 +72,8 @@ ToggleFlashlight={
 [layer_names]
 
 2d_physics/layer_1="World"
-2d_physics/layer_2="Player"
+2d_physics/layer_2="SafeZone"
+2d_physics/layer_3="Player"
 
 [navigation]
 

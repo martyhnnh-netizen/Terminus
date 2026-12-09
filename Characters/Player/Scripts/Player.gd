@@ -118,7 +118,6 @@ func _ready() -> void:
 	await get_tree().process_frame
 	camera.make_current()
 	appendage_health = appendage_max_health
-	AppendageHealthStates.fill("Healthy")
 
 
 #region Makes sure correct anim is playing

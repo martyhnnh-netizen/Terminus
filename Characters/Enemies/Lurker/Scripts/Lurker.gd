@@ -5,6 +5,8 @@ extends CharacterBody2D
 @onready var pathfinder: NavigationAgent2D = %Pathfinder
 
 var Tolerance: float = 1.0
+var Pushing: bool
+var PushingBodies: Array[Node2D]
 
 var player: CharacterBody2D
 
@@ -15,18 +17,46 @@ func _ready() -> void:
 	pathfinder.target_position = player.global_position
 
 
-var StuckCount: int = 0
 func _physics_process(_delta: float) -> void:
-	if pathfinder.is_target_reached(): return
-	var NextPos: Vector2 = pathfinder.get_next_path_position()
-	velocity = global_position.direction_to(NextPos) * Speed
+	if pathfinder.is_target_reached() and not Pushing: return
 
-	if velocity == Vector2.ZERO: StuckCount += 1
-	elif velocity != Vector2.ZERO and StuckCount > 0: StuckCount -= 1
-	if StuckCount >= 10: pathfinder.target_position = global_position + Vector2(randf_range(-10, 10), randf_range(-10, 10)); print("Unstucking")
+#region Shoves it away from colliding objects
+	if Pushing:
+		var PushDirection: Vector2 = Vector2.ZERO
+		for body: Node2D in PushingBodies:
+			PushDirection += -global_position.direction_to(body.global_position)
+		velocity = PushDirection * Speed * 2
+#endregion
+	else:
+		var NextPos: Vector2 = pathfinder.get_next_path_position()
+		velocity = global_position.direction_to(NextPos) * Speed * Tolerance
 
 	move_and_slide()
+
 
 func _on_path_calculate_cooldown_timeout() -> void:
 	if global_position.distance_to(player.global_position) <= pathfinder.target_desired_distance: return
 	pathfinder.target_position = player.global_position
+
+
+#region Push Logic
+func _on_jam_detector_body_entered(body: Node2D) -> void:
+	if body == self: return
+	Pushing = true
+	PushingBodies.append(body)
+
+
+func _on_jam_detector_body_exited(body: Node2D) -> void:
+	PushingBodies.erase(body)
+	if PushingBodies.size() == 0: Pushing = false
+
+
+func _on_jam_detector_area_entered(area: Area2D) -> void:
+	Pushing = true
+	PushingBodies.append(area)
+
+
+func _on_jam_detector_area_exited(area: Area2D) -> void:
+	PushingBodies.erase(area)
+	if PushingBodies.size() == 0: Pushing = false
+#endregion

@@ -331,6 +331,7 @@ gradient = SubResource("Gradient_7y0al")
 particle_flag_disable_z = true
 inherit_velocity_ratio = 0.5
 direction = Vector3(0, -1, 0)
+spread = 5.0
 initial_velocity_min = 45.0
 initial_velocity_max = 55.0
 gravity = Vector3(0, 98, 0)
@@ -381,8 +382,8 @@ particle_flag_disable_z = true
 inherit_velocity_ratio = 0.5
 direction = Vector3(-1, 0, 0)
 spread = 22.5
-initial_velocity_min = 45.0
-initial_velocity_max = 55.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
 gravity = Vector3(0, 98, 0)
 color_ramp = SubResource("GradientTexture1D_4ydg7")
 collision_mode = 1
@@ -399,8 +400,8 @@ width = 2
 particle_flag_disable_z = true
 inherit_velocity_ratio = 0.5
 spread = 22.5
-initial_velocity_min = 45.0
-initial_velocity_max = 55.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
 gravity = Vector3(0, 98, 0)
 color_ramp = SubResource("GradientTexture1D_4ydg7")
 collision_mode = 1
@@ -445,10 +446,6 @@ collision_bounce = 0.0
 sub_emitter_mode = 2
 sub_emitter_amount_at_end = 1
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1hp2r"]
-radius = 13.0
-height = 127.02
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sklbn"]
 resource_local_to_scene = true
 shader = ExtResource("3_7y0al")
@@ -473,7 +470,7 @@ shader_parameter/flicker_intensity = 0.015
 shader_parameter/dust_intensity = 0.0410000019475
 
 [node name="Player" type="CharacterBody2D" unique_id=913572899 groups=["Player"]]
-collision_layer = 2
+collision_layer = 4
 script = ExtResource("1_roek6")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=58640924]
@@ -497,13 +494,13 @@ emitting = false
 amount = 1
 sub_emitter = NodePath("BloodPool")
 texture = SubResource("GradientTexture1D_7y0al")
-lifetime = 0.5
+lifetime = 1.5
 collision_base_size = 5.0
 process_material = SubResource("ParticleProcessMaterial_vct1j")
 
 [node name="BloodPool" type="GPUParticles2D" parent="HeadBloodEmitter" unique_id=1510318376]
 z_index = -1
-amount = 90
+amount = 500
 lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
@@ -516,13 +513,13 @@ emitting = false
 amount = 1
 sub_emitter = NodePath("BloodPool")
 texture = SubResource("GradientTexture1D_g0gnl")
-lifetime = 0.5
+lifetime = 0.7
 collision_base_size = 5.0
 process_material = SubResource("ParticleProcessMaterial_3ssi5")
 
 [node name="BloodPool" type="GPUParticles2D" parent="LeftArmBloodEmitter" unique_id=1344603933]
 z_index = -1
-amount = 90
+amount = 500
 lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
@@ -535,13 +532,13 @@ emitting = false
 amount = 1
 sub_emitter = NodePath("BloodPool")
 texture = SubResource("GradientTexture1D_t0kcf")
-lifetime = 0.5
+lifetime = 0.7
 collision_base_size = 5.0
 process_material = SubResource("ParticleProcessMaterial_bpog3")
 
 [node name="BloodPool" type="GPUParticles2D" parent="RightArmBloodEmitter" unique_id=1793758190]
 z_index = -1
-amount = 90
+amount = 500
 lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
@@ -560,7 +557,7 @@ process_material = SubResource("ParticleProcessMaterial_r2ygu")
 
 [node name="BloodPool" type="GPUParticles2D" parent="LeftLegBloodEmitter" unique_id=663099301]
 z_index = -1
-amount = 90
+amount = 500
 lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
@@ -579,7 +576,7 @@ process_material = SubResource("ParticleProcessMaterial_n1ywq")
 
 [node name="BloodPool" type="GPUParticles2D" parent="RightLegBloodEmitter" unique_id=912726441]
 z_index = -1
-amount = 90
+amount = 500
 lifetime = 25.0
 process_material = SubResource("ParticleProcessMaterial_btv5o")
 
@@ -589,14 +586,16 @@ unique_name_in_owner = true
 [node name="LightBeam" type="Area2D" parent="Camera" unique_id=783543423]
 unique_name_in_owner = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/LightBeam" unique_id=338295448]
+[node name="LightBeamCollision" type="CollisionPolygon2D" parent="Camera/LightBeam" unique_id=193258945]
+unique_name_in_owner = true
 position = Vector2(0, -86)
-shape = SubResource("CapsuleShape2D_1hp2r")
+polygon = PackedVector2Array(0, 63, -80, -8, -76, -21, -67, -36, -55, -44, -38, -53, -23, -56, -1, -59, 18, -58, 43, -52, 58, -41, 67, -33, 76, -19)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera" unique_id=1774342952]
 
 [node name="Flashlight" type="ColorRect" parent="Camera/CanvasLayer" unique_id=1986281839 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+visible = false
 material = SubResource("ShaderMaterial_sklbn")
 custom_minimum_size = Vector2(1280, 720)
 anchors_preset = 15
