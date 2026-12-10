@@ -22,6 +22,8 @@ var current_power: float = 1.0
 @onready var light_beam: Area2D = %LightBeam
 @onready var light_beam_collision: CollisionPolygon2D = %LightBeamCollision
 
+var CurrentDirection: Vector2
+
 func _ready() -> void:
 	await get_tree().process_frame
 	shadow_viewport = owner.shadow_viewport
@@ -56,8 +58,9 @@ func _process(delta: float) -> void:
 	var screen_center: Vector2 = get_viewport().get_visible_rect().size * 0.5
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	var dir: Vector2 = screen_center.direction_to(mouse_pos)
-	mat.set_shader_parameter("flashlight_dir", dir)
-	light_beam.rotation = Vector2.ZERO.angle_to_point(dir) + PI/2
+	CurrentDirection = CurrentDirection.move_toward(dir, delta * 10.0)
+	mat.set_shader_parameter("flashlight_dir", CurrentDirection)
+	light_beam.rotation = lerp_angle(light_beam.rotation, CurrentDirection.angle() + PI/2, delta * 25.0)
 #endregion
 
 

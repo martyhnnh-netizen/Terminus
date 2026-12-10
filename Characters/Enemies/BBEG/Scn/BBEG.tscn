@@ -17,13 +17,15 @@ script = ExtResource("1_wa2ey")
 [node name="PlayerDetector" type="Area2D" parent="." unique_id=1093742114]
 unique_name_in_owner = true
 collision_layer = 0
-collision_mask = 4
+collision_mask = 12
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerDetector" unique_id=1670492749]
 polygon = PackedVector2Array(-1, 0, -269, -267, -228, -314, -154, -350, -41, -379, 36, -385, 117, -365, 202, -333, 260, -271)
 
 [node name="PlayerDetectorVerifier" type="RayCast2D" parent="." unique_id=1583513570]
 unique_name_in_owner = true
+collision_mask = 13
+collide_with_areas = true
 
 [node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=104864274]
 unique_name_in_owner = true
@@ -51,6 +53,7 @@ one_shot = true
 
 [node name="WanderDuration" type="Timer" parent="StateMachine/Wander" unique_id=356407149]
 wait_time = 8.0
+one_shot = true
 
 [node name="Investigate" type="Node" parent="StateMachine" unique_id=1445677509]
 script = ExtResource("5_rxb2q")
@@ -64,6 +67,7 @@ metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
 script = ExtResource("7_g60bo")
 metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
 
+[connection signal="area_entered" from="PlayerDetector" to="StateMachine/Wander" method="_on_player_detector_area_entered"]
 [connection signal="body_entered" from="PlayerDetector" to="StateMachine/Wander" method="_on_player_detector_body_entered"]
 [connection signal="timeout" from="StateMachine/Wander/WanderCooldown" to="StateMachine/Wander" method="_on_wander_cooldown_timeout"]
 [connection signal="timeout" from="StateMachine/Wander/WanderDuration" to="StateMachine/Wander" method="_on_wander_duration_timeout"]
