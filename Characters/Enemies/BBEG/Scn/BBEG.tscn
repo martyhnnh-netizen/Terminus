@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://blt2yhpt1wy85"]
+
+[ext_resource type="Script" uid="uid://c1er0jdmjg0x7" path="res://Characters/Enemies/BBEG/Scripts/BBEG.gd" id="1_wa2ey"]
+
+[node name="BBEG" type="CharacterBody2D" unique_id=1982676943]
+script = ExtResource("1_wa2ey")
