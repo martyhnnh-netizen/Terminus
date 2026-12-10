@@ -4,18 +4,23 @@
 [ext_resource type="Texture2D" uid="uid://ckrf3x25ksaxb" path="res://Characters/Player/assets/spritesheet/icon.svg" id="2_s34ys"]
 [ext_resource type="Script" uid="uid://df4oovd0xjli7" path="res://Maps/Scripts/NavigationRegion.gd" id="2_ynlqr"]
 [ext_resource type="Script" uid="uid://0hysx3jirjqi" path="res://Maps/Scripts/Shadows.gd" id="3_dsatq"]
-[ext_resource type="PackedScene" uid="uid://nogqnsc72arv" path="res://Characters/Enemies/Lurker/Scn/Lurker.tscn" id="4_xhg4q"]
+[ext_resource type="PackedScene" uid="uid://blt2yhpt1wy85" path="res://Characters/Enemies/BBEG/Scn/BBEG.tscn" id="5_ynlqr"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ynlqr"]
-normal = Vector2(1, 0)
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_lm3eb"]
+vertices = PackedVector2Array(300.89063, 303, 913.2578, 526.46875, -416.90625, 541.53125, -101.890625, 303, -408.04688, -522.39844, -99.11719, -98, 890.71875, -526.59375, 298.1172, -98)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5), PackedInt32Array(5, 4, 6, 7), PackedInt32Array(7, 6, 1, 0)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-535, -650, -546, 671, 1044, 653, 1016, -655)])
+source_geometry_mode = 2
+source_geometry_group_name = &"BBEGNavMesh"
+agent_radius = 64.0
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1hp2r"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hwyxy"]
-normal = Vector2(0, 1)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l04vn"]
-normal = Vector2(-1, 0)
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1hp2r"]
+vertices = PackedVector2Array(184.89063, 187.79688, 794.1719, 444.21094, -315.3203, 445.1797, 14.109375, 187.79688, -321.0703, -139.07031, 15.2890625, 17.203125, 793.21875, -128.32031, 183.71094, 17.203125)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5), PackedInt32Array(5, 4, 6, 7), PackedInt32Array(6, 1, 0, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-334, -152, -328, 458, 807, 457, 806, -141)])
+source_geometry_mode = 2
+source_geometry_group_name = &"NavMesh"
+agent_radius = 12.8
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4ydg7"]
 polygon = PackedVector2Array(36, 36, 164, 36, 165, 166, 36, 165)
@@ -29,44 +34,27 @@ gradient = SubResource("Gradient_dsatq")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_1hp2r"]
-vertices = PackedVector2Array(301, -10.5, 286.25, -6.5390625, -146.5, -13, -150.46094, -27.757813, 31, -22.5, 280, 261.5, 265.25, 265.46094, -98.5, 248, -102.46094, 233.25, 275.46094, 4.25, 254.46094, 276.25, 326.54688, 33.757813, 793.21875, -128.32031, 794.1719, 444.21094, 294.7578, 265.46094, 184.89063, 187.79688, 315.7578, 44.546875, -150.46094, 1.75, 271.5, 19, 183.71094, 17.203125, 250.5, 291, -102.46094, 262.7578, 330.5, 19, 326.54688, 4.2578125, 305.54688, 305.7578, 309.5, 291, 60.5, -52, 56.546875, -66.75781, 254.46094, 305.7578, -113.25781, 273.54688, 56.546875, -37.257813, 315.7578, -6.5390625, 294.7578, 316.54688, 305.54688, 276.2578, 301, 48.5, 286.2578, 44.546875, 275.46094, 33.757813, 15.2890625, 17.203125, 14.109375, 187.79688, -161.25, 12.5390625, -176, 16.5, 45.757813, -77.546875, -113.25, 222.46094, 265.2578, 316.54688, -315.3203, 445.1797, -128, 277.5, 45.757813, -26.460938, 280, 320.5, -142.75781, 273.54688, -153.54688, 262.7578, -321.0703, -139.07031, -157.5, 248, -153.54688, 233.25781, -142.75781, 222.46094, -128, 218.5, -201.54688, 1.7421875, -190.75781, 12.5390625, -205.5, -13, -201.54688, -27.757813, -190.75781, -38.546875, -176, -42.5, 31, -81.5, 16.257813, -77.546875, -161.25781, -38.546875, 5.4609375, -66.75781, 1.5, -52, 5.4609375, -37.25, 16.25, -26.460938)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8), PackedInt32Array(2, 1, 9), PackedInt32Array(7, 6, 10), PackedInt32Array(11, 12, 13, 14, 15, 16), PackedInt32Array(17, 2, 9, 18, 19), PackedInt32Array(7, 10, 20, 21), PackedInt32Array(12, 22, 23), PackedInt32Array(24, 25, 13), PackedInt32Array(12, 26, 27), PackedInt32Array(21, 20, 28, 29), PackedInt32Array(30, 26, 12), PackedInt32Array(12, 23, 31), PackedInt32Array(32, 24, 13), PackedInt32Array(13, 25, 33), PackedInt32Array(11, 22, 12), PackedInt32Array(34, 16, 15), PackedInt32Array(34, 15, 19, 35), PackedInt32Array(36, 35, 19), PackedInt32Array(18, 36, 19), PackedInt32Array(17, 19, 37), PackedInt32Array(17, 37, 38, 39), PackedInt32Array(40, 39, 38), PackedInt32Array(12, 27, 41), PackedInt32Array(15, 5, 8, 42, 38), PackedInt32Array(29, 28, 43, 44, 45), PackedInt32Array(46, 30, 12, 0), PackedInt32Array(47, 32, 13), PackedInt32Array(47, 13, 44), PackedInt32Array(43, 47, 44), PackedInt32Array(48, 45, 44), PackedInt32Array(49, 48, 44), PackedInt32Array(49, 44, 50, 51), PackedInt32Array(52, 51, 50), PackedInt32Array(53, 52, 50), PackedInt32Array(54, 53, 50), PackedInt32Array(42, 54, 50, 55), PackedInt32Array(12, 31, 0), PackedInt32Array(56, 40, 38, 42), PackedInt32Array(13, 33, 14), PackedInt32Array(15, 14, 5), PackedInt32Array(55, 56, 42), PackedInt32Array(57, 55, 50), PackedInt32Array(58, 57, 50), PackedInt32Array(59, 58, 50), PackedInt32Array(60, 59, 50), PackedInt32Array(12, 41, 61), PackedInt32Array(50, 12, 61), PackedInt32Array(60, 50, 61, 62, 63), PackedInt32Array(63, 62, 64, 3), PackedInt32Array(3, 64, 65), PackedInt32Array(3, 65, 66), PackedInt32Array(3, 66, 67), PackedInt32Array(4, 46, 0), PackedInt32Array(3, 67, 4)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-334, -152, -328, 458, 807, 457, 806, -141)])
-source_geometry_mode = 2
-source_geometry_group_name = &"NavMesh"
-agent_radius = 12.8
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vct1j"]
 size = Vector2(128, 128)
 
 [node name="Lab" type="Node2D" unique_id=963249383]
 
+[node name="BBEGNavigationMesh" type="NavigationRegion2D" parent="." unique_id=2098028768]
+navigation_polygon = SubResource("NavigationPolygon_lm3eb")
+navigation_layers = 2
+
+[node name="NormalEnemyNavMesh" type="NavigationRegion2D" parent="." unique_id=1888784130]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_1hp2r")
+script = ExtResource("2_ynlqr")
+
+[node name="Timer" type="Timer" parent="NormalEnemyNavMesh" unique_id=1336890201]
+wait_time = 0.1
+autostart = true
+
 [node name="Player" parent="." unique_id=913572899 node_paths=PackedStringArray("shadow_viewport") instance=ExtResource("1_tblgk")]
-position = Vector2(0, 317)
+position = Vector2(532, 259)
 shadow_viewport = NodePath("../Shadows")
-
-[node name="SafeZone" type="StaticBody2D" parent="." unique_id=476419339 groups=["NavMesh", "SafeZone"]]
-position = Vector2(160, 431)
-collision_layer = 2
-collision_mask = 0
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SafeZone" unique_id=669093994]
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="SafeZone" unique_id=787268425]
-position = Vector2(-464, -277)
-shape = SubResource("WorldBoundaryShape2D_ynlqr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZone" unique_id=2285211]
-shape = SubResource("WorldBoundaryShape2D_1hp2r")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="SafeZone" unique_id=1370714176]
-position = Vector2(103, -555)
-shape = SubResource("WorldBoundaryShape2D_hwyxy")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="SafeZone" unique_id=1636848617]
-position = Vector2(608, -228)
-shape = SubResource("WorldBoundaryShape2D_l04vn")
 
 [node name="Occluders" type="LightOccluder2D" parent="." unique_id=730710927]
 occluder = SubResource("OccluderPolygon2D_4ydg7")
@@ -95,19 +83,10 @@ shadow_enabled = true
 texture = SubResource("GradientTexture2D_dsatq")
 texture_scale = 40.0
 
-[node name="NavigationRegion" type="NavigationRegion2D" parent="." unique_id=1888784130]
-navigation_polygon = SubResource("NavigationPolygon_1hp2r")
-script = ExtResource("2_ynlqr")
-
-[node name="Timer" type="Timer" parent="NavigationRegion" unique_id=1336890201]
-wait_time = 0.1
-autostart = true
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=87265659]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=87265659 groups=["BBEGNavMesh", "NormalEnemyNavMesh"]]
 position = Vector2(100, 101)
-collision_mask = 0
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="StaticBody2D" unique_id=1039713956 groups=["NavMesh"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="StaticBody2D" unique_id=1039713956 groups=["BBEGNavMesh", "NormalEnemyNavMesh"]]
 vertices = PackedVector2Array(-72, -71, 71, -71, 72, 74, -73, 74)
 affect_navigation_mesh = true
 
@@ -117,19 +96,7 @@ texture = ExtResource("2_s34ys")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=612815630]
 shape = SubResource("RectangleShape2D_vct1j")
 
-[node name="Lurker" parent="." unique_id=149536272 instance=ExtResource("4_xhg4q")]
-position = Vector2(-176, -13)
+[node name="BBEG" parent="." unique_id=1982676943 instance=ExtResource("5_ynlqr")]
+position = Vector2(656, 297)
 
-[node name="Lurker2" parent="." unique_id=739070115 instance=ExtResource("4_xhg4q")]
-position = Vector2(31, -52)
-
-[node name="Lurker3" parent="." unique_id=1097707573 instance=ExtResource("4_xhg4q")]
-position = Vector2(301, 19)
-
-[node name="Lurker4" parent="." unique_id=655924550 instance=ExtResource("4_xhg4q")]
-position = Vector2(280, 291)
-
-[node name="Lurker5" parent="." unique_id=1024421858 instance=ExtResource("4_xhg4q")]
-position = Vector2(-128, 248)
-
-[connection signal="timeout" from="NavigationRegion/Timer" to="NavigationRegion" method="_on_timer_timeout"]
+[connection signal="timeout" from="NormalEnemyNavMesh/Timer" to="NormalEnemyNavMesh" method="_on_timer_timeout"]
