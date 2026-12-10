@@ -607,7 +607,7 @@ collision_mask = 0
 
 [node name="LightBeamCollision" type="CollisionPolygon2D" parent="Camera/LightBeam" unique_id=193258945]
 unique_name_in_owner = true
-polygon = PackedVector2Array(0, 0, -170, -246, 159, -248)
+polygon = PackedVector2Array(0, 0, -170, -246, 170, -246)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera" unique_id=1774342952]
 

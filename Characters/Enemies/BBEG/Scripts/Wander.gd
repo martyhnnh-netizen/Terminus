@@ -5,7 +5,8 @@ extends State #BBEG Wander State
 @onready var PathFinder: NavigationAgent2D = %Pathfinder
 @onready var WanderCooldown: Timer = $WanderCooldown
 @onready var WanderDuration: Timer = $WanderDuration
-@onready var WanderLineOfSight: LineOfSight = %WanderLineOfSight
+@onready var BBEGLineOfSight: LineOfSight = %BBEGLineOfSight
+@onready var PlayerProximityDetector: LineOfSight = %PlayerProximityDetector
 
 
 func _ready() -> void:
@@ -14,7 +15,6 @@ func _ready() -> void:
 
 func _enter(_previous_state: State) -> void:
 	owner.Speed = WanderSpeed
-	await get_tree().create_timer(1.0).timeout
 	_pick_new_wander_position()
 
 
@@ -24,11 +24,11 @@ func _pick_new_wander_position() -> void:
 
 	var WanderPosition: Vector2 = NavigationServer2D.map_get_random_point(MapRID, 2, false)
 	PathFinder.target_position = WanderPosition
+	WanderDuration.start()
 
 
 func _physics_update(_delta:float) -> void:
-	WanderLineOfSight.ViewDirection = owner.Direction
-	
+	if BBEGLineOfSight._has_line_of_sight() or PlayerProximityDetector._has_line_of_sight(): state_machine._change_state("Chase")
 
 
 func _wander_cooldown() -> void:
@@ -41,8 +41,3 @@ func _on_wander_cooldown_timeout() -> void:
 
 func _on_wander_duration_timeout() -> void:
 	_pick_new_wander_position()
-
-
-func _exit(_next_state: State) -> void:
-	WanderCooldown.stop()
-	WanderDuration.stop()

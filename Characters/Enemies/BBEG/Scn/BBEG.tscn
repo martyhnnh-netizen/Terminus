@@ -15,11 +15,6 @@ size = Vector2(128, 128)
 [node name="BBEG" type="CharacterBody2D" unique_id=1982676943]
 script = ExtResource("1_wa2ey")
 
-[node name="PlayerDetectorVerifier" type="RayCast2D" parent="." unique_id=1583513570]
-unique_name_in_owner = true
-collision_mask = 13
-collide_with_areas = true
-
 [node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=104864274]
 unique_name_in_owner = true
 path_max_distance = 500.0
@@ -32,14 +27,20 @@ shape = SubResource("RectangleShape2D_1hp2r")
 [node name="Icon" type="Sprite2D" parent="." unique_id=580140769]
 texture = ExtResource("2_1evxy")
 
-[node name="WanderLineOfSight" type="Area2D" parent="." unique_id=1680174147]
+[node name="PlayerProximityDetector" type="Node2D" parent="." unique_id=2121601954]
+unique_name_in_owner = true
+script = ExtResource("2_rxb2q")
+SoundBased = true
+ViewAngle = 360.0
+ViewLength = 150.0
+metadata/_custom_type_script = "uid://bknoervvqokv5"
+
+[node name="BBEGLineOfSight" type="Node2D" parent="." unique_id=830927094]
 unique_name_in_owner = true
 script = ExtResource("2_rxb2q")
 ViewAngle = 60.0
-ViewLength = 500.0
+ViewLength = 350.0
 metadata/_custom_type_script = "uid://bknoervvqokv5"
-
-[node name="TargetConfirmer" type="RayCast2D" parent="WanderLineOfSight" unique_id=1838616336]
 
 [node name="StateMachine" type="Node" parent="." unique_id=370062012]
 script = ExtResource("3_u75jm")
@@ -65,9 +66,18 @@ metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
 script = ExtResource("6_eh5rn")
 metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
 
+[node name="Timer" type="Timer" parent="StateMachine/Chase" unique_id=1562869515]
+
 [node name="Search" type="Node" parent="StateMachine" unique_id=1488640626]
 script = ExtResource("7_g60bo")
 metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
 
+[node name="SearchDuration" type="Timer" parent="StateMachine/Search" unique_id=988566625]
+wait_time = 5.0
+
+[node name="SearchCooldown" type="Timer" parent="StateMachine/Search" unique_id=1609016616]
+
 [connection signal="timeout" from="StateMachine/Wander/WanderCooldown" to="StateMachine/Wander" method="_on_wander_cooldown_timeout"]
 [connection signal="timeout" from="StateMachine/Wander/WanderDuration" to="StateMachine/Wander" method="_on_wander_duration_timeout"]
+[connection signal="timeout" from="StateMachine/Search/SearchDuration" to="StateMachine/Search" method="_on_search_duration_timeout"]
+[connection signal="timeout" from="StateMachine/Search/SearchCooldown" to="StateMachine/Search" method="_on_search_cooldown_timeout"]

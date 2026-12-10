@@ -53,7 +53,7 @@ wait_time = 0.1
 autostart = true
 
 [node name="Player" parent="." unique_id=913572899 node_paths=PackedStringArray("shadow_viewport") instance=ExtResource("1_tblgk")]
-position = Vector2(532, 259)
+position = Vector2(192, 376)
 shadow_viewport = NodePath("../Shadows")
 
 [node name="Occluders" type="LightOccluder2D" parent="." unique_id=730710927]
