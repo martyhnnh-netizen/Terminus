@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b4xistp04f6gd"]
+
+[ext_resource type="Script" uid="uid://bknoervvqokv5" path="res://Characters/Enemies/EnemyGlobals/LineOfSight/Scripts/LineOfSight.gd" id="1_6dhyr"]
+
+[node name="LineOfSight" type="Area2D" unique_id=2047804757]
+script = ExtResource("1_6dhyr")
+
+[node name="TargetConfirmer" type="RayCast2D" parent="." unique_id=1864272867]
+unique_name_in_owner = true

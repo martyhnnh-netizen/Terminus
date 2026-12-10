@@ -37,7 +37,7 @@ shape = SubResource("CircleShape2D_finky")
 wait_time = 0.1
 autostart = true
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=736330021 groups=["NavMesh"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=736330021 groups=["NormalEnemyNavMesh"]]
 radius = 16.25
 affect_navigation_mesh = true
 

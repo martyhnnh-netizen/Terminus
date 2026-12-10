@@ -453,7 +453,7 @@ sub_emitter_amount_at_end = 1
 resource_local_to_scene = true
 shader = ExtResource("3_7y0al")
 shader_parameter/darkness_color = Color(0.019607844, 0.019607844, 0.050980393, 0.99215686)
-shader_parameter/beam_tint = Color(1, 0.94, 0.82, 0.14)
+shader_parameter/beam_tint = Color(0.8793281, 0.9798284, 0, 0.14117648)
 shader_parameter/use_wall_occlusion = true
 shader_parameter/light_pos = Vector2(0.5, 0.5)
 shader_parameter/ambient_radius = 0.08
@@ -602,11 +602,12 @@ unique_name_in_owner = true
 
 [node name="LightBeam" type="Area2D" parent="Camera" unique_id=783543423]
 unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 0
 
 [node name="LightBeamCollision" type="CollisionPolygon2D" parent="Camera/LightBeam" unique_id=193258945]
 unique_name_in_owner = true
-position = Vector2(0, -86)
-polygon = PackedVector2Array(0, 63, -80, -8, -76, -21, -67, -36, -55, -44, -38, -53, -23, -56, -1, -59, 18, -58, 43, -52, 58, -41, 67, -33, 76, -19)
+polygon = PackedVector2Array(0, 0, -170, -246, 159, -248)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera" unique_id=1774342952]
 
