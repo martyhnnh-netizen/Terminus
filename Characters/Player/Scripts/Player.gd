@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 @export_category("Appendage Health Variables")
 @export_enum("Healthy", "Injured", "Critical") var HealthState: String = "Healthy"
-@export var appendage_max_health: Dictionary = {"Head": 5, "LeftArm": 6, "RightArm": 6, "LeftLeg": 8, "RightLeg": 8}
+@export var AppendageMaxHealth: Dictionary = {"Head": 4, "LeftArm": 6, "RightArm": 6, "LeftLeg": 8, "RightLeg": 8}
 
 #region Controls Blood Emitters and healthstates of appendanges
 @export_enum("Healthy", "Injured", "Disabled") var HeadHealth: String = "Healthy":
@@ -105,89 +105,70 @@ extends CharacterBody2D
 
 @onready var camera: Camera2D = %Camera
 @onready var flashlight: ColorRect = %Flashlight
-@onready var anim_player: AnimationPlayer = $AnimPlayer
+@onready var state_machine: StateMachine = %StateMachine
 
 var speed: float
 var Directions: Array[String] = ["Left", "Up"]
-var appendage_health: Dictionary
-var AppendageHealthStates: Array[String] = ["", "", "", "", ""]
+var AppendageHealth: Dictionary
+var AppendageHealthStates: Array[String] = ["Healthy", "Healthy", "Healthy", "Heatlhy", "Healthy"]
 
 
 func _ready() -> void:
 	flashlight.shadow_viewport = shadow_viewport
 	await get_tree().process_frame
 	camera.make_current()
-	appendage_health = appendage_max_health
-
-
-#region Makes sure correct anim is playing
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("right"): 
-		if not Directions.has("Right"): 
-			Directions.remove_at(0)
-			Directions.append("Right")
-	if event.is_action_pressed("left"):
-		if not Directions.has("Left"):
-			Directions.remove_at(0)
-			Directions.append("Left")
-	if event.is_action_pressed("up"):
-		if not Directions.has("Up"):
-			Directions.remove_at(0)
-			Directions.append("Up")
-	if event.is_action_pressed("down"):
-		if not Directions.has("Down"):
-			Directions.remove_at(0)
-			Directions.append("Down")
-
-	if event.is_action_released("left"):
-		Directions.erase("Left")
-		Directions.append(Directions[0])
-		anim_player.play(HealthState + "Move" + Directions[0])
-	if event.is_action_released("up"):
-		Directions.erase("Up")
-		Directions.append(Directions[0])
-		anim_player.play(HealthState + "Move" + Directions[0])
-	if event.is_action_released("down"):
-		Directions.erase("Down")
-		Directions.append(Directions[0])
-		anim_player.play(HealthState + "Move" + Directions[0])
-	if event.is_action_released("right"):
-		Directions.erase("Right")
-		Directions.append(Directions[0])
-		anim_player.play(HealthState + "Move" + Directions[0])
-#endregion
+	AppendageHealth = AppendageMaxHealth.duplicate()
 
 
 func _physics_process(_delta: float) -> void:
-	Directions.resize(2)
 	if AppendageHealthStates.count("Injured") >= 2: HealthState = "Injured"
 	elif AppendageHealthStates.count("Disabled") >= 2 or AppendageHealthStates[0] == "Injured": HealthState = "Critical"
 	else: HealthState = "Healthy"
 	if HeadHealth == "Disabled": get_tree().quit()
 
-	speed = max_speed
-	var dir: Vector2 = Input.get_vector("left", "right", "up", "down")
-
-#region Lowers speed depending on damage to legs
-	if dir:
-		match LeftLegHealth:
-			"Injured":
-				speed -= max_speed * 0.25
-			"Disabled":
-				speed -= max_speed * 0.5
-		match  RightLegHealth:
-			"Injured":
-				speed -= max_speed * 0.25
-			"Disabled":
-				speed -= max_speed * 0.5
-		if LeftLegHealth == "Disabled" and RightLegHealth == "Disabled": speed = max_speed * 0.075 #So that the player can still move if both are disabled, preventing a softlock
-#endregion
-		if Input.is_action_just_pressed("right"): anim_player.play(HealthState + "MoveRight")
-		if Input.is_action_just_pressed("left"): anim_player.play(HealthState + "MoveLeft")
-		if Input.is_action_just_pressed("up"): anim_player.play(HealthState + "MoveUp")
-		if Input.is_action_just_pressed("down"): anim_player.play(HealthState + "MoveDown")
-	else: if anim_player.current_animation != HealthState + "MoveIdle": anim_player.play(HealthState + "MoveIdle")
-
-	velocity = dir * speed
-
 	move_and_slide()
+
+
+func _damage(damage: int) -> void:
+	var Appendage: String = _pick_appendage()
+
+	AppendageHealth[Appendage] -= damage
+
+	if AppendageHealth[Appendage] == 0:
+		match Appendage:
+			"Head": HeadHealth = "Disabled"
+			"LeftArm": LeftArmHealth = "Disabled"
+			"RightArm": RightArmHealth = "Disabled"
+			"LeftLeg": LeftLegHealth = "Disabled"
+			"RightLeg": RightLegHealth = "Disabled"
+	elif AppendageHealth[Appendage] <= AppendageMaxHealth[Appendage] / 2:
+		match Appendage:
+			"Head": HeadHealth = "Head"
+			"LeftArm": LeftArmHealth = "Injured"
+			"RightArm": RightArmHealth = "Injured"
+			"LeftLeg": LeftLegHealth = "Injured"
+			"RightLeg": RightLegHealth = "Injured"
+	else:
+		match Appendage:
+			"Head": HeadHealth = "Healthy"
+			"LeftArm": LeftArmHealth = "Healthy"
+			"RightArm": RightArmHealth = "Healthy"
+			"LeftLeg": LeftLegHealth = "Healthy"
+			"RightLeg": RightLegHealth = "Healthy"
+
+
+func _pick_appendage() -> String:
+	var AppendagePicker: float = randf_range(0, 1)
+	var Appendage: String
+	
+	if AppendagePicker <= 0.1: Appendage = "Head"
+	elif AppendagePicker <= 0.2: Appendage = "LeftArm"
+	elif AppendagePicker <= 0.4: Appendage = "RightArm"
+	elif AppendagePicker <= 0.7: Appendage = "LeftLeg"
+	else: Appendage = "RightLeg"
+
+	if Appendage == "Head" and AppendageHealth["Head"] == 0: return Appendage
+
+	if AppendageHealth[Appendage] == 0: Appendage = _pick_appendage()
+
+	return Appendage
