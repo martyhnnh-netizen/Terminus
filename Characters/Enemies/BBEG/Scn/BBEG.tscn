@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://blt2yhpt1wy85"]
+
+[ext_resource type="Script" uid="uid://c1er0jdmjg0x7" path="res://Characters/Enemies/BBEG/Scripts/BBEG.gd" id="1_wa2ey"]
+[ext_resource type="Texture2D" uid="uid://ckrf3x25ksaxb" path="res://Characters/Player/assets/spritesheet/icon.svg" id="2_1evxy"]
+[ext_resource type="Script" uid="uid://bknoervvqokv5" path="res://Characters/Enemies/EnemyGlobals/LineOfSight/Scripts/LineOfSight.gd" id="2_rxb2q"]
+[ext_resource type="Script" uid="uid://cfjistda3fn0e" path="res://Characters/CharacterGlobals/StateMachine/Scripts/StateMachine.gd" id="3_u75jm"]
+[ext_resource type="Script" uid="uid://cr51xufhuvxxx" path="res://Characters/Enemies/BBEG/Scripts/Wander.gd" id="4_giduk"]
+[ext_resource type="Script" uid="uid://bgsu7gifekb2r" path="res://Characters/Enemies/BBEG/Scripts/Investigate.gd" id="5_rxb2q"]
+[ext_resource type="Script" uid="uid://dimrt274mgb1h" path="res://Characters/Enemies/BBEG/Scripts/Chase.gd" id="6_eh5rn"]
+[ext_resource type="Script" uid="uid://bq7t3d4i14rpo" path="res://Characters/Enemies/BBEG/Scripts/Search.gd" id="7_g60bo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hp2r"]
+size = Vector2(128, 128)
+
+[node name="BBEG" type="CharacterBody2D" unique_id=1982676943]
+script = ExtResource("1_wa2ey")
+
+[node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=104864274]
+unique_name_in_owner = true
+path_max_distance = 500.0
+navigation_layers = 2
+debug_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1024188456]
+shape = SubResource("RectangleShape2D_1hp2r")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=580140769]
+texture = ExtResource("2_1evxy")
+
+[node name="PlayerProximityDetector" type="Node2D" parent="." unique_id=2121601954]
+unique_name_in_owner = true
+script = ExtResource("2_rxb2q")
+SoundBased = true
+ViewAngle = 360.0
+ViewLength = 150.0
+metadata/_custom_type_script = "uid://bknoervvqokv5"
+
+[node name="BBEGLineOfSight" type="Node2D" parent="." unique_id=830927094]
+unique_name_in_owner = true
+script = ExtResource("2_rxb2q")
+ViewAngle = 60.0
+ViewLength = 350.0
+metadata/_custom_type_script = "uid://bknoervvqokv5"
+
+[node name="StateMachine" type="Node" parent="." unique_id=370062012]
+script = ExtResource("3_u75jm")
+metadata/_custom_type_script = "uid://cfjistda3fn0e"
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=488728748]
+script = ExtResource("4_giduk")
+metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
+
+[node name="WanderCooldown" type="Timer" parent="StateMachine/Wander" unique_id=112833283]
+wait_time = 3.0
+one_shot = true
+
+[node name="WanderDuration" type="Timer" parent="StateMachine/Wander" unique_id=356407149]
+wait_time = 8.0
+one_shot = true
+
+[node name="Investigate" type="Node" parent="StateMachine" unique_id=1445677509]
+script = ExtResource("5_rxb2q")
+metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=973764307]
+script = ExtResource("6_eh5rn")
+metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
+
+[node name="Timer" type="Timer" parent="StateMachine/Chase" unique_id=1562869515]
+
+[node name="Search" type="Node" parent="StateMachine" unique_id=1488640626]
+script = ExtResource("7_g60bo")
+metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
+
+[node name="SearchDuration" type="Timer" parent="StateMachine/Search" unique_id=988566625]
+wait_time = 5.0
+
+[node name="SearchCooldown" type="Timer" parent="StateMachine/Search" unique_id=1609016616]
+
+[connection signal="timeout" from="StateMachine/Wander/WanderCooldown" to="StateMachine/Wander" method="_on_wander_cooldown_timeout"]
+[connection signal="timeout" from="StateMachine/Wander/WanderDuration" to="StateMachine/Wander" method="_on_wander_duration_timeout"]
+[connection signal="timeout" from="StateMachine/Search/SearchDuration" to="StateMachine/Search" method="_on_search_duration_timeout"]
+[connection signal="timeout" from="StateMachine/Search/SearchCooldown" to="StateMachine/Search" method="_on_search_cooldown_timeout"]

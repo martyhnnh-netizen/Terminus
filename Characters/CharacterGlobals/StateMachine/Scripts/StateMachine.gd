@@ -11,9 +11,9 @@ func _ready() -> void:
 			child.state_machine = self #creates a node reference for later
 	
 	if states.size() > 0:
-		change_state(states.keys()[0])
+		_change_state(states.keys()[0])
 
-func change_state(state_name:String) -> void:
+func _change_state(state_name:String) -> void:
 	if not states.has(state_name):  #if there isnt a state name what you declared
 		push_warning("No state name %s found" % state_name) #prints this message
 		return
@@ -21,18 +21,18 @@ func change_state(state_name:String) -> void:
 	var new_state = states[state_name]
 	
 	if current_state != null:  #if current state is not a state
-		current_state.exit(new_state)  #calls exit from that state
+		current_state._exit(new_state)  #calls exit from that state
 	
 #setting the opposite calls the enter of the new state
 	var previous = current_state
 	current_state = new_state
-	current_state.enter(previous)
-	
+	current_state._enter(previous)
+
 #the next functions make it so only the current physics and inputs update
 func _physics_process(delta: float) -> void:
 	if current_state:
-		current_state.physics_update(delta)
+		current_state._physics_update(delta)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if current_state:
-		current_state.handle_input(event)
+		current_state._handle_input(event)

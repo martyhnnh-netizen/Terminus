@@ -61,3 +61,8 @@ func _on_jam_detector_area_exited(area: Area2D) -> void:
 	PushingBodies.erase(area)
 	if PushingBodies.size() == 0: Pushing = false
 #endregion
+
+var Index: int
+#region Damages Player and updates Appendage health and health states
+func _on_hurt_box_body_entered(body: Node2D) -> void:
+	body._damage(1)

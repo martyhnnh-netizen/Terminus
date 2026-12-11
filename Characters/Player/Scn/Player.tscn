@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://ds7aoy32d2s62" path="res://Characters/Player/Scripts/Player.gd" id="1_roek6"]
 [ext_resource type="Texture2D" uid="uid://bou8ehuvbi300" path="res://Characters/Player/assets/spritesheet/TVSS.png" id="2_4ydg7"]
 [ext_resource type="Shader" uid="uid://cljxwkunkltf0" path="res://Characters/Player/Shaders/Light.gdshader" id="3_7y0al"]
+[ext_resource type="Script" uid="uid://dewqiswi20yqb" path="res://Characters/Player/Scripts/States/PlayerStateMachine.gd" id="3_bpog3"]
+[ext_resource type="Script" uid="uid://ucf1mx2bko35" path="res://Characters/Player/Scripts/States/PlayerIdle.gd" id="4_3ssi5"]
 [ext_resource type="Script" uid="uid://dt5a6vcbwvyp" path="res://Characters/Player/Scripts/Flashlight.gd" id="4_4ydg7"]
+[ext_resource type="Script" uid="uid://jraxvcxbqrme" path="res://Characters/Player/Scripts/States/PlayerMove.gd" id="4_hcn8j"]
 
 [sub_resource type="Animation" id="Animation_8v0py"]
 resource_name = "CriticalMoveDown"
@@ -450,7 +453,7 @@ sub_emitter_amount_at_end = 1
 resource_local_to_scene = true
 shader = ExtResource("3_7y0al")
 shader_parameter/darkness_color = Color(0.019607844, 0.019607844, 0.050980393, 0.99215686)
-shader_parameter/beam_tint = Color(1, 0.94, 0.82, 0.14)
+shader_parameter/beam_tint = Color(0.8793281, 0.9798284, 0, 0.14117648)
 shader_parameter/use_wall_occlusion = true
 shader_parameter/light_pos = Vector2(0.5, 0.5)
 shader_parameter/ambient_radius = 0.08
@@ -479,7 +482,21 @@ texture = ExtResource("2_4ydg7")
 hframes = 12
 vframes = 5
 
+[node name="StateMachine" type="Node" parent="." unique_id=549297428]
+unique_name_in_owner = true
+script = ExtResource("3_bpog3")
+metadata/_custom_type_script = "uid://cfjistda3fn0e"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1366189178]
+script = ExtResource("4_3ssi5")
+metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=1702775068]
+script = ExtResource("4_hcn8j")
+metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
+
 [node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=574378343]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_8v0py")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1012709699]
@@ -585,11 +602,12 @@ unique_name_in_owner = true
 
 [node name="LightBeam" type="Area2D" parent="Camera" unique_id=783543423]
 unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 0
 
 [node name="LightBeamCollision" type="CollisionPolygon2D" parent="Camera/LightBeam" unique_id=193258945]
 unique_name_in_owner = true
-position = Vector2(0, -86)
-polygon = PackedVector2Array(0, 63, -80, -8, -76, -21, -67, -36, -55, -44, -38, -53, -23, -56, -1, -59, 18, -58, 43, -52, 58, -41, 67, -33, 76, -19)
+polygon = PackedVector2Array(0, 0, -170, -246, 170, -246)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera" unique_id=1774342952]
 
