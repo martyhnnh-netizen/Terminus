@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 var Speed: float = 50.0
 var Direction: Vector2
+var LastKnownPlayerPosition: Vector2
 
 func _physics_process(_delta: float) -> void:
 	if PathFinder.is_target_reached(): return

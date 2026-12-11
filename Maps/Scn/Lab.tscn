@@ -5,9 +5,10 @@
 [ext_resource type="Script" uid="uid://df4oovd0xjli7" path="res://Maps/Scripts/NavigationRegion.gd" id="2_ynlqr"]
 [ext_resource type="Script" uid="uid://0hysx3jirjqi" path="res://Maps/Scripts/Shadows.gd" id="3_dsatq"]
 [ext_resource type="PackedScene" uid="uid://blt2yhpt1wy85" path="res://Characters/Enemies/BBEG/Scn/BBEG.tscn" id="5_ynlqr"]
+[ext_resource type="PackedScene" uid="uid://nogqnsc72arv" path="res://Characters/Enemies/Lurker/Scn/Lurker.tscn" id="6_hwyxy"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_lm3eb"]
-vertices = PackedVector2Array(300.89063, 303, 913.2578, 526.46875, -416.90625, 541.53125, -101.890625, 303, -408.04688, -522.39844, -99.11719, -98, 890.71875, -526.59375, 298.1172, -98)
+vertices = PackedVector2Array(236.4375, 239, 978.6172, 589.72656, -481.45313, 606.2578, -37.4375, 239, -471.52344, -586.2031, -35.5625, -34, 953.35156, -590.78906, 234.5625, -34)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5), PackedInt32Array(5, 4, 6, 7), PackedInt32Array(7, 6, 1, 0)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-535, -650, -546, 671, 1044, 653, 1016, -655)])
 source_geometry_mode = 2
@@ -15,11 +16,11 @@ source_geometry_group_name = &"BBEGNavMesh"
 agent_radius = 64.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_1hp2r"]
-vertices = PackedVector2Array(184.89063, 187.79688, 794.1719, 444.21094, -315.3203, 445.1797, 14.109375, 187.79688, -321.0703, -139.07031, 15.2890625, 17.203125, 793.21875, -128.32031, 183.71094, 17.203125)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5), PackedInt32Array(5, 4, 6, 7), PackedInt32Array(6, 1, 0, 7)])
+vertices = PackedVector2Array(793.21875, -128.32031, 794.1719, 444.21094, -315.3203, 445.1797, -321.0703, -139.07031)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-334, -152, -328, 458, 807, 457, 806, -141)])
 source_geometry_mode = 2
-source_geometry_group_name = &"NavMesh"
+source_geometry_group_name = &"NormalEnemyNavMesh"
 agent_radius = 12.8
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4ydg7"]
@@ -39,12 +40,12 @@ size = Vector2(128, 128)
 
 [node name="Lab" type="Node2D" unique_id=963249383]
 
-[node name="BBEGNavigationMesh" type="NavigationRegion2D" parent="." unique_id=2098028768]
+[node name="BBEGNavigationMesh" type="NavigationRegion2D" parent="." unique_id=2098028768 groups=["BBEGNavMesh"]]
 navigation_polygon = SubResource("NavigationPolygon_lm3eb")
 navigation_layers = 2
+script = ExtResource("2_ynlqr")
 
 [node name="NormalEnemyNavMesh" type="NavigationRegion2D" parent="." unique_id=1888784130]
-visible = false
 navigation_polygon = SubResource("NavigationPolygon_1hp2r")
 script = ExtResource("2_ynlqr")
 
@@ -98,5 +99,8 @@ shape = SubResource("RectangleShape2D_vct1j")
 
 [node name="BBEG" parent="." unique_id=1982676943 instance=ExtResource("5_ynlqr")]
 position = Vector2(656, 297)
+
+[node name="Lurker" parent="." unique_id=739070115 instance=ExtResource("6_hwyxy")]
+position = Vector2(354, 388)
 
 [connection signal="timeout" from="NormalEnemyNavMesh/Timer" to="NormalEnemyNavMesh" method="_on_timer_timeout"]

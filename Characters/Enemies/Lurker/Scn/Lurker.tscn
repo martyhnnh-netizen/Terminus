@@ -22,12 +22,10 @@ light_mask = 0
 scale = Vector2(0.25, 0.25)
 texture = SubResource("CompressedTexture2D_finky")
 
-[node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=149536272]
+[node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=149536272 groups=["NormalEnemyNavMesh"]]
 unique_name_in_owner = true
 path_desired_distance = 40.0
 target_desired_distance = 60.0
-path_return_max_length = 100.0
-path_return_max_radius = 100.0
 debug_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690211455]
@@ -43,6 +41,7 @@ affect_navigation_mesh = true
 
 [node name="JamDetector" type="Area2D" parent="." unique_id=231787856]
 collision_layer = 0
+collision_mask = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="JamDetector" unique_id=101566155]
 shape = SubResource("RectangleShape2D_1hp2r")

@@ -15,8 +15,9 @@ size = Vector2(128, 128)
 [node name="BBEG" type="CharacterBody2D" unique_id=1982676943]
 script = ExtResource("1_wa2ey")
 
-[node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=104864274]
+[node name="Pathfinder" type="NavigationAgent2D" parent="." unique_id=104864274 groups=["BBEGNavMesh"]]
 unique_name_in_owner = true
+target_desired_distance = 20.0
 path_max_distance = 500.0
 navigation_layers = 2
 debug_enabled = true
@@ -38,6 +39,7 @@ metadata/_custom_type_script = "uid://bknoervvqokv5"
 [node name="BBEGLineOfSight" type="Node2D" parent="." unique_id=830927094]
 unique_name_in_owner = true
 script = ExtResource("2_rxb2q")
+Debug = true
 ViewAngle = 60.0
 ViewLength = 350.0
 metadata/_custom_type_script = "uid://bknoervvqokv5"
@@ -62,22 +64,21 @@ one_shot = true
 script = ExtResource("5_rxb2q")
 metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
 
+[node name="InvestigateDuration" type="Timer" parent="StateMachine/Investigate" unique_id=1923067204]
+wait_time = 5.0
+one_shot = true
+
 [node name="Chase" type="Node" parent="StateMachine" unique_id=973764307]
 script = ExtResource("6_eh5rn")
 metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
 
 [node name="Timer" type="Timer" parent="StateMachine/Chase" unique_id=1562869515]
+one_shot = true
 
 [node name="Search" type="Node" parent="StateMachine" unique_id=1488640626]
 script = ExtResource("7_g60bo")
 metadata/_custom_type_script = "uid://sxlj8f7nnnkx"
 
-[node name="SearchDuration" type="Timer" parent="StateMachine/Search" unique_id=988566625]
-wait_time = 5.0
-
-[node name="SearchCooldown" type="Timer" parent="StateMachine/Search" unique_id=1609016616]
-
 [connection signal="timeout" from="StateMachine/Wander/WanderCooldown" to="StateMachine/Wander" method="_on_wander_cooldown_timeout"]
 [connection signal="timeout" from="StateMachine/Wander/WanderDuration" to="StateMachine/Wander" method="_on_wander_duration_timeout"]
-[connection signal="timeout" from="StateMachine/Search/SearchDuration" to="StateMachine/Search" method="_on_search_duration_timeout"]
-[connection signal="timeout" from="StateMachine/Search/SearchCooldown" to="StateMachine/Search" method="_on_search_cooldown_timeout"]
+[connection signal="timeout" from="StateMachine/Investigate/InvestigateDuration" to="StateMachine/Investigate" method="_on_investigate_duration_timeout"]

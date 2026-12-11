@@ -2,6 +2,7 @@ extends Node2D
 class_name LineOfSight
 
 @export_category("Line of Sight Variables")
+@export var Debug: bool = false
 @export var SoundBased: bool = false
 @export var ViewAngle: float
 @export var ViewLength: float
@@ -20,8 +21,16 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if Debug: queue_redraw()
 	ViewDirection = owner.Direction
 	if not _is_in_cone(): return
+
+func _draw() -> void:
+	var LeftDirection: Vector2 = ViewDirection.rotated(-HalfAngleRadians) * ViewLength
+	var RightDirection: Vector2 = ViewDirection.rotated(HalfAngleRadians) * ViewLength
+
+	draw_line(Vector2.ZERO, LeftDirection, Color.YELLOW, 2)
+	draw_line(Vector2.ZERO, RightDirection, Color.YELLOW, 2)
 
 
 #region Checks to see if player is within view angle

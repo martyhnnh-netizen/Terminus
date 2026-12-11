@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var pathfinder: NavigationAgent2D = %Pathfinder
 
 var Tolerance: float = 1.0
-var Pushing: bool
+var Pushing: bool = false
 var PushingBodies: Array[Node2D]
 
 var player: CharacterBody2D

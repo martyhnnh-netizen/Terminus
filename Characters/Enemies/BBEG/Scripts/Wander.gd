@@ -10,11 +10,13 @@ extends State #BBEG Wander State
 
 
 func _ready() -> void:
+	BBEGLineOfSight.ViewAngle = 60.0
 	PathFinder.target_reached.connect(_wander_cooldown)
 
 
 func _enter(_previous_state: State) -> void:
 	owner.Speed = WanderSpeed
+	await get_tree().create_timer(0.01).timeout
 	_pick_new_wander_position()
 
 
