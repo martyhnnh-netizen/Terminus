@@ -29,6 +29,7 @@ func _physics_process(_delta: float) -> void:
 #endregion
 	else:
 		var NextPos: Vector2 = pathfinder.get_next_path_position()
+		look_at(NextPos)
 		velocity = global_position.direction_to(NextPos) * Speed * Tolerance
 
 	move_and_slide()
